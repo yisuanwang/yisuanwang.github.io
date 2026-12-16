@@ -38,7 +38,7 @@ csvr-world examples/tabletop/domino.json outputs/push --settle</pre>
 <h2 id="render">Render each camera</h2>
 <p><a href="https://huggingface.co/yisuanwang/CSVR">CSVR on Hugging Face</a> · <a href="index.html#weights">Weight downloads</a> · <a href="https://github.com/yisuanwang/CSVR">GitHub</a></p>
 <p class="availability">CSVR weights are pending upload. The commands below apply once the files appear on Hugging Face.</p>
-<p>Install the <a href="https://github.com/yisuanwang/CSVR/blob/main/docs/models.md">pinned renderer packages</a>. Run the following command in the repository root, then <a href="index.html#weights">download the upstream base files</a> to set <code>CSVR_BASE</code>.</p>
+<p>Install the <a href="https://github.com/yisuanwang/CSVR/blob/main/docs/models.md">pinned renderer packages</a>. For restricted files, run <code>hf auth login</code> with an account that has access. Run the following command in the repository root, then <a href="index.html#weights">download the upstream base files</a> to set <code>CSVR_BASE</code>.</p>
 <pre><code>export CSVR_ADAPTERS="$PWD/weights/CSVR"
 hf download yisuanwang/CSVR lora_weights_step_02800.safetensors LICENSE \
   --local-dir "$CSVR_ADAPTERS"
