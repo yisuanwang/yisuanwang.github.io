@@ -59,7 +59,7 @@ video { background: #090c0a; }
   letter-spacing: -.035em;
   text-decoration: none;
 }
-nav { display: flex; align-items: center; gap: clamp(.7rem, 2.1vw, 2.1rem); }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(.7rem, 2.1vw, 2.1rem); }
 nav a { color: var(--muted); font-size: .94rem; text-decoration: none; }
 nav a:hover { color: var(--text); }
 .paper-nav {
@@ -332,6 +332,42 @@ nav a:hover { color: var(--text); }
   .compare-media { grid-template-columns: 1fr; }
   .compare-toolbar { flex-wrap: wrap; }
   .scores > div { padding-left: .55rem; }
+}
+.resources .section-heading, .resource-actions, .snippet-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .65rem 1.15rem;
+}
+.resources .section-heading, .snippet-title { justify-content: space-between; }
+.resources p { color: var(--muted); margin-bottom: .9rem; max-width: 90ch; }
+.resources a, .resources .availability { color: var(--accent); text-underline-offset: .2em; }
+.resources .paper-citation { max-width: 105ch; }
+.resources .paper-citation a { color: var(--text); }
+.resources .button { font-size: .88rem; padding: .4rem .8rem; min-height: 2.2rem; }
+.copy-state { color: var(--accent); font-size: .85rem; }
+.copy-state:empty { display: none; }
+.resources pre {
+  font: .9rem/1.65 ui-monospace, Menlo, Consolas, monospace;
+  margin: 0;
+  padding: 1rem 1.35rem;
+  border-radius: .75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.resources code { overflow-wrap: anywhere; }
+.resources details { padding: .8rem 0; border-bottom: 1px solid var(--border); }
+.resources details:last-of-type { margin-bottom: 1.1rem; }
+.resources summary { color: var(--accent); cursor: pointer; }
+.snippet { margin: 1.15rem 0 .75rem; }
+.snippet-title { margin-bottom: .6rem; }
+.snippet-title h3 { font: 500 1.25rem/1.3 var(--heading); }
+@media (max-width: 740px) {
+  .resources pre { padding: .95rem; font-size: .8rem; }
+  .resources .section-heading { align-items: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

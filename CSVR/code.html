@@ -21,7 +21,7 @@ pre{background:#1c282b;padding:1.2rem;border-radius:12px;overflow:auto;font-size
 </style>
 </head>
 <body>
-<nav><a href="index.html">← CSVR</a><a href="index.html#film">Film</a><a href="experiments.html">Experiments</a><a href="https://arxiv.org/abs/2612.25010">arXiv</a><a href="#citation">Cite</a></nav>
+<nav><a href="index.html">← CSVR</a><a href="index.html#film">Film</a><a href="experiments.html">Experiments</a><a href="https://arxiv.org/abs/2612.25010">arXiv</a><a href="index.html#weights">Weights</a><a href="#citation">Cite</a></nav>
 <main>
 <p class="eyebrow">CODE AND CITATION</p>
 <h1>Run an interaction.</h1>
@@ -35,12 +35,22 @@ python -m venv .venv
 python -m pip install -e '.[world]'
 csvr-world examples/tabletop/domino.json outputs/push --settle</pre>
 <p>Open <code>outputs/push/guide.mp4</code> to inspect the shaded RGB guide. The compressed state log records contact events, poses and velocities. Remove the push in the scene description and rerun the simulation to see which events depend on that input.</p>
-<h2>Render each camera</h2>
-<p>In the <a href="preview.gif">drawbridge preview</a>, the simulator and the renderer show the same moment side by side. The source videos are in <code>examples/gorge</code>. To generate a new stream, follow <a href="https://github.com/yisuanwang/CSVR/blob/main/docs/models.md">the model setup guide</a> to install the pinned LTX packages and configure base weights and a CSVR adapter. Checkpoints are distributed separately.</p>
+<h2 id="render">Render each camera</h2>
+<p><a href="https://huggingface.co/yisuanwang/CSVR">CSVR on Hugging Face</a> · <a href="index.html#weights">Weight downloads</a> · <a href="https://github.com/yisuanwang/CSVR">GitHub</a></p>
+<p class="availability">CSVR weights are pending upload. The commands below apply once the files appear on Hugging Face.</p>
+<p>Install the <a href="https://github.com/yisuanwang/CSVR/blob/main/docs/models.md">pinned renderer packages</a>. Run the following command in the repository root, then <a href="index.html#weights">download the upstream base files</a> to set <code>CSVR_BASE</code>.</p>
+<pre><code>export CSVR_ADAPTERS="$PWD/weights/CSVR"
+hf download yisuanwang/CSVR lora_weights_step_02800.safetensors LICENSE \
+  --local-dir "$CSVR_ADAPTERS"
+export CSVR_ADAPTER="$CSVR_ADAPTERS/lora_weights_step_02800.safetensors"</code></pre>
+<pre><code>csvr-render --weights "$CSVR_BASE" --adapter "$CSVR_ADAPTER" \
+  --guide examples/gorge/guide.mp4 --anchor examples/gorge/anchor.png \
+  --prompt-file examples/gorge/prompt.txt --out outputs/gorge --steps 3</code></pre>
+<p>Compare the <a href="preview.gif">recorded drawbridge replay</a> with your run in <code>outputs/gorge/video.mp4</code>. Each camera uses its own history.</p>
 <div class="grid"><a href="crew/index.html#compare">Explore the four-camera replay →</a><a href="index.html#comparisons">Compare the rendered motions →</a></div>
 <section id="citation" aria-labelledby="cite-title">
 <h2 id="cite-title">Cite CSVR</h2>
-<p><a href="https://arxiv.org/abs/2612.25010">CSVR: Code as a World Simulator, Video Models as Real-Time Renderers</a><br>arXiv:2612.25010 · Computer Vision and Pattern Recognition · 2026</p>
+<p class="paper-citation">Junhao Chen, Saining Zhang, Weiqing Xiao, Mingjin Chen, Yuanbo Lyu, Ke Gui, Henghaofan Zhang, Mingze Sun, Jiawei Weng, Renkai Luo, Rui Qian, Jiarui Guo, Zichen Dang, Zongzheng Zhang, Chaojian Li, Hao Zhao. <a href="https://arxiv.org/abs/2612.25010">CSVR: Code as a World Simulator, Video Models as Real-Time Renderers</a>. <i>arXiv:2612.25010</i> [cs.CV], 2026.</p>
 <div class="cite-actions">
   <button type="button" id="copy-bib">Copy BibTeX</button>
   <a href="CSVR.bib" download>Download .bib</a>

@@ -239,3 +239,21 @@ mark(reelButtons, 0);
 mark(chapterButtons, 0, 'aria-current');
 showComparison(0);
 syncReel();
+
+for (const button of document.querySelectorAll('button[data-copy]')) {
+  button.addEventListener('click', async () => {
+    const source = document.getElementById(button.dataset.copy);
+    const status = button.nextElementSibling;
+    try {
+      await navigator.clipboard.writeText(source.textContent);
+      status.textContent = 'Copied.';
+    } catch {
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(source);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = 'Text selected. Use your device’s Copy command.';
+    }
+  });
+}

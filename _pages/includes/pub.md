@@ -244,7 +244,8 @@
     <a href="https://yisuanwang.github.io/CSVR/#film">Demo (2:44)</a> ·
     <a href="https://yisuanwang.github.io/CSVR/#results">Results</a> ·
     <a href="https://yisuanwang.github.io/CSVR/code.html">Code</a> ·
-    <a href="https://yisuanwang.github.io/CSVR/code.html#citation">BibTeX</a>
+    <a href="https://huggingface.co/yisuanwang/CSVR">Hugging Face</a> ·
+    <a href="https://yisuanwang.github.io/CSVR/#citation">BibTeX</a>
   </div>
   </div>
 </div>
