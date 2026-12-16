@@ -218,6 +218,37 @@
 
 ### Interaction-Aware Embodied World Modeling
 
+<!-- CSVR -->
+<div class='paper-box' id="csvr" data-tags="3D, Video, Interaction, Generative Rendering, Code">
+  <div class="badge badge--gray">arXiv 2026</div>
+  <div class='paper-box-image'>
+    <a href="https://yisuanwang.github.io/CSVR/" aria-label="Explore the CSVR project">
+      <video autoplay class="video-style" loop muted playsinline preload="none" poster="https://yisuanwang.github.io/CSVR/bridge.jpg" width="100%" aria-label="A drawbridge lowers in simulation and in the aligned CSVR video">
+        <source src="https://yisuanwang.github.io/CSVR/bridge.mp4" type="video/mp4">
+      </video>
+    </a>
+  </div>
+  <div class='paper-box-text' markdown="1">
+
+  <h1 style="font-weight: bold">
+    <a href="https://yisuanwang.github.io/CSVR/" style="text-decoration: none; color: inherit;">CSVR: Code as a World Simulator, Video Models as Real-Time Renderers</a>
+  </h1>
+
+  [**<font color="#fc8803">Junhao Chen</font>**](https://scholar.google.com/citations?user=uVMnzPMAAAAJ&hl=en), Saining Zhang, Weiqing Xiao, Mingjin Chen, Yuanbo Lyu, Ke Gui, Henghaofan Zhang, Mingze Sun, Jiawei Weng, Renkai Luo, Rui Qian, Jiarui Guo, Zichen Dang, Zongzheng Zhang, Chaojian Li, Hao Zhao †
+
+  One shared simulation tracks actions, contacts and visibility. A causal video model renders each player’s view from coarse RGB frames.
+
+  <div align="left">
+    <a href="https://yisuanwang.github.io/CSVR/">Project</a> ·
+    <a href="https://arxiv.org/abs/2612.25010">arXiv 2612.25010</a> ·
+    <a href="https://yisuanwang.github.io/CSVR/#film">Demo (2:44)</a> ·
+    <a href="https://yisuanwang.github.io/CSVR/#results">Results</a> ·
+    <a href="https://yisuanwang.github.io/CSVR/code.html">Code</a> ·
+    <a href="https://yisuanwang.github.io/CSVR/code.html#citation">BibTeX</a>
+  </div>
+  </div>
+</div>
+
 <!-- HVG-3D -->
 <div class='paper-box' data-tags="3D, Video, Interaction, Generation, Generative Rendering, Multimodal">
   <div class="badge badge--red">CVPR 2026</div>

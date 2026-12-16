@@ -1,0 +1,161 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Physical responses · CSVR</title>
+<style>
+:root{color-scheme:dark;--ink:#f5f7f6;--dim:#a8b4b8;--mint:#89dfcc;--rule:#30393c;--bg:#0e1113;--orange:#ffb179}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+main,header,footer{max-width:1430px;width:93%;margin:auto}header,nav,.info,.actions,.controls,footer{display:flex;align-items:center;gap:1.4rem}
+header{height:65px;justify-content:space-between;border-bottom:1px solid var(--rule)}header>a{font-size:21px;font-weight:740;letter-spacing:-.04em}header>a span{margin-left:.45em;color:var(--dim);font-size:15px;font-weight:450;letter-spacing:0}
+a,button{color:inherit;text-decoration:none}button{cursor:pointer;border:none;font:inherit;background:none}a:hover{color:var(--mint)}:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+h1,h2,p,figure{margin:0}h1{font-size:clamp(31px,3.65vw,60px);font-weight:580;letter-spacing:-.049em;line-height:1.09;text-wrap:balance}
+.intro{padding:clamp(24px,3.7vw,53px) 0 21px;display:flex;justify-content:space-between;gap:24px;align-items:end}
+.intro p{margin-top:12px;color:var(--dim);max-width:70ch;font-size:clamp(15px,1.25vw,18px)}
+#paper,.note a{color:var(--mint)}#paper{font-size:15px;white-space:nowrap}
+#cases{gap:4px;display:flex;flex-wrap:wrap;border-bottom:1px solid var(--rule);margin:0 0 18px}#cases button{font-size:15px;color:var(--dim);padding:11px 15px;border-bottom:2px solid transparent}
+#cases button[aria-pressed=true],#cases button:hover{color:var(--ink);border-color:var(--mint)}#cases button:first-child{padding-left:2px;padding-right:20px}
+#stage{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}#stage.three{grid-template-columns:repeat(3,minmax(0,1fr))}#stage.four{max-width:1080px;margin:auto}
+video{display:block;background:#060809;width:100%;aspect-ratio:960/544;border-radius:8px}
+figcaption{display:flex;gap:4px;justify-content:space-between;font-size:15px;padding:0 0 7px;align-items:center}figcaption small,.mono,output{font:13px/1.4 ui-monospace,"SFMono-Regular",Consolas,monospace;color:var(--dim);font-variant-numeric:tabular-nums}
+.controls{padding:15px 0;gap:16px}.controls button{font-size:14px;padding:7px 12px;background:#21282b;border-radius:5px}.controls #play{background:var(--mint);color:#07211d;min-width:74px;font-weight:650}
+input[type=range]{flex:1;min-width:64px;accent-color:var(--mint);cursor:pointer}output{min-width:126px;text-align:right}.actions{gap:6px}
+.details{display:grid;grid-template-columns:minmax(235px,.92fr) minmax(0,1.2fr);gap:48px;padding:23px 0 34px;border-top:1px solid var(--rule);align-items:center}
+h2{font-size:22px;letter-spacing:-.025em;line-height:1.3;font-weight:590}.details p,.note{margin-top:10px;color:var(--dim);font-size:15px;max-width:68ch}.details p strong{color:var(--ink)}.info{font-size:13px;gap:16px;color:var(--dim);justify-content:space-between;flex-wrap:wrap}.info span:before{content:'';display:inline-block;vertical-align:3px;width:16px;margin-right:6px;border-top:2px solid var(--mint)}.info span:first-child:before{border-top:2px dashed var(--dim)}canvas{display:block;width:100%;height:159px}
+#bars .row{display:grid;grid-template-columns:86px 1fr 55px;align-items:center;gap:12px;font-size:14px;margin:14px 0}#bars i{display:block;height:6px;background:var(--rule)}#bars em{display:block;height:100%;background:var(--mint)}#bars .row:not(:nth-child(2)) em{background:#89969d}
+footer{border-top:1px solid var(--rule);padding:24px 0 38px;color:var(--dim);font-size:14px;justify-content:space-between;flex-wrap:wrap}
+#status{color:var(--orange);font-size:14px}.note:empty,#status:empty{display:none}#scrub{width:100%}
+@media(max-width:800px){#cases{gap:0}#cases button,#cases button:first-child{padding:8px;font-size:14px}.intro{display:block}.intro a{display:inline-block;margin-top:12px}header{height:55px;font-size:14px}header>a span{display:none}nav{gap:13px}.details{display:block;padding:19px 0}#viz{margin-top:16px}#stage{gap:10px}figcaption{font-size:14px;flex-wrap:wrap}figcaption small{font-size:12px}.controls{gap:8px;flex-wrap:wrap}.controls .actions{order:2}.controls input{order:1;flex-basis:100%}.controls output{margin-left:auto;order:3}.actions button{font-size:13px;padding:7px 9px}footer{gap:14px}}
+@media(max-width:610px){#stage:not(.four){grid-template-columns:1fr}#stage.three{grid-template-columns:1fr 1fr}#stage.three figure:first-child{grid-column:1/-1}.four figcaption small,.three figcaption small{display:none}figcaption{padding-bottom:4px}.intro{padding:20px 0 13px}#cases{margin-bottom:13px}.controls{padding:10px 0}h1{font-size:29px}.info{gap:5px}#stage{row-gap:11px}.intro p{font-size:14px}#cases button,#cases button:first-child{font-size:13px;padding:6px 5px}header nav a{font-size:13px}.actions{gap:4px}.actions button{padding:6px 8px}}
+#toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin:10px 0 16px;font-size:14px}#toolbar button,#toolbar select{background:#222b2f;border:0;border-radius:4px;padding:7px 12px;font:inherit}#toolbar [aria-pressed=true]{background:#d2e9e4;color:#0e2623;font-weight:580}#viewlabel{color:var(--dim)}#cases{margin-bottom:0}#stage.four video{max-height:29vh;object-fit:contain}#stage.four{max-width:min(100%,106vh)}@media(max-width:700px){#toolbar{margin:10px 0;gap:7px;font-size:13px}#toolbar button,#toolbar select{padding:6px 7px}#stage.four{max-width:none}#stage.four video{max-height:none}#viewlabel{width:100%}}</style></head><body>
+<header><a href="../index.html">CSVR <span>/ &nbsp;Physical responses</span></a><nav><a href="../experiments.html">Experiment index</a><a href="../latest.pdf#page=189">Paper ↗</a></nav></header>
+<main>
+<section class="intro"><div><h1 id="heading">One field, two directions</h1><p id="subtitle"></p></div><a id="paper" href="../latest.pdf#page=191">Figure S147 ↗</a></section>
+<div id="cases" role="group" aria-label="Select a physical response"></div>
+<div id="toolbar"><div><button id="model" aria-pressed="true">CSVR video</button> <button id="guide" aria-pressed="false">Simulator guide</button></div><label hidden id="chooser">Apparatus &nbsp;<select id="device"><option value="east">Needle</option><option value="warm">Piston</option><option value="rebound">Gliders</option></select></label><label hidden id="observer">Observer &nbsp;<select id="eye"><option value="1">B · blue</option><option value="2">C · violet</option><option value="3">D · green</option></select></label><span id="viewlabel">Student · 3 steps</span></div>
+<div id="stage"></div>
+<div class="controls"><div class="actions"><button id="play">Play</button><button id="prev" aria-label="Previous frame">−1</button><button id="next" aria-label="Next frame">+1</button><button id="moment">Event</button></div>
+<input aria-label="Video frame" type="range" min="0" max="120" value="0" id="scrub"><output id="read" for="scrub">0.00 s</output></div>
+<p id="status" role="status"></p>
+<section class="details"><div><h2 id="title"></h2><p id="reading"></p><p class="note" id="note"></p></div>
+<div id="viz"><div id="chart"><div class="info"><span id="line1">Simulator</span><span id="line2">CSVR readout</span><b id="unit"></b></div><canvas id="plot" aria-label="Simulated and measured positions over five seconds"></canvas></div><div id="bars"></div></div></section>
+</main><footer><span>CSVR &nbsp;·&nbsp; Offline student replays &nbsp;·&nbsp; 960 × 544 &nbsp;·&nbsp; 24 Hz</span><a href="../latest.pdf#page=192">Measurement protocol ↗</a><a href="../experiments.html">Explore all results ↗</a></footer>
+<script src="series.js"></script>
+<script>
+const el=s=>document.getElementById(s);
+const studies=[
+ {id:'field',name:'Magnetic field',title:'One field, two directions',sub:'Reverse the magnetic field half a second into the shot. The same needle swings in opposite directions.',page:191,fig:'Figure S147',at:23,
+ items:[['east','Positive field','+3 mT'],['west','Negative field','−3 mT']],headline:'Watch the red tip cross the dial',body:'Both replays start from the same image. The field changes at frame 12. The tip overshoots its resting angle and swings back as damping slows it down.',foot:'The curve follows the axis in the positive-field replay. The angle tracker cannot tell the two poles apart.',unit:'Angle (°)',ylim:[-10,120]},
+ {id:'heat',name:'Heat',title:'The same piston rises or falls',sub:'Change the bath temperature at a constant load. Gas expansion lifts the piston, while cooling lowers it.',at:48,fig:'Figure S147',page:191,
+ items:[['warm','Heating','455 K'],['cold','Cooling','212 K']],headline:'Look for the red piston rim',body:'The cylinder starts at 300 K. The program changes the bath temperature at 0.50 s. The gas approaches the new temperature gradually, so the piston is still moving after the initial response.',foot:'The plot measures upward motion in the heating replay relative to the initial height.',unit:'Rise (px)',ylim:[-10,116]},
+ {id:'impact',name:'Collision',title:'After two gliders meet',sub:'Keep both masses and incoming speeds fixed. The coefficient of restitution determines how far the gliders separate.',at:72,page:191,fig:'Figure S147',
+ items:[['rebound','Strong rebound','e = 0.90'],['damped','Weak rebound','e = 0.32'],['coupled','Stay together','e = 0.00']],headline:'The paths diverge after contact',body:'The gliders meet just before 2.00 s. Step forward through the three replays to compare the widening gaps against the stationary pair.',foot:'The plot follows the strong rebound. The gap is measured between the centers relative to their starting separation.',unit:'Gap change (px)',ylim:[-440,125]},
+ {id:'water',name:'Water',title:'A moving front reaches a pier',sub:'All three videos show the same simulated release. Only the guide material and color treatment change.',page:189,fig:'Figure S145',at:20,
+ items:[['rapids-rgb-42','Shaded RGB','Color and light'],['rapids-mono-42','Monochrome','Same luma'],['rapids-clay-42','White mesh','Uniform material']],headline:'Inspect the concrete pier at 0.83 s',body:'The RGB replay shows water at both sides of the pier. The white mesh replay still places the front upstream. The visibility test compares the same pixels half a second apart whenever the simulated water mask changes.',foot:'Clip averages cover three releases, two views and three seeds. Both camera motion and the surface can change visibility.',bars:'Water darker than background at changing pixels · Table S155',values:[['RGB',87.09],['Mono',84.11],['Clay',61.31]],digits:2},
+ {id:'crew',name:'Four players',title:'Four views of one catch',sub:'Four players hold the corners of a sheet. Their cameras share the simulated ball and fabric while each renderer maintains its own history.',page:190,fig:'Figure S146',at:44,
+ items:[['pool-rgb-42-0','View A','Orange'],['pool-rgb-42-1','View B','Blue'],['pool-rgb-42-2','View C','Violet'],['pool-rgb-42-3','View D','Green']],headline:'Find the player in violet',body:'At 1.83 s, violet stands across from orange, to the right of blue and to the left of green. A joint hit requires two cameras to recover the intended suit color for the same player at one instant.',foot:'Results cover three events and two seeds. The RGB advantage is specific to the clothing cue. Ball position is more accurate with Gray in this test.',bars:'Paired cameras recovering the assigned hue · Table S156',values:[['RGB',91.5],['Gray',57.9],['Clay',56.6]],digits:1}];
+function retiming(name){
+ const o=studies.find(t=>t.items[0][0]===name);
+ return {id:'timing',name:'Start time',title:'Move the start of the simulation',sub:'Hold the initial guide frame, then release the same trajectory. The text, first image, camera and random seed stay fixed.',at:name==='rebound'?48:42,fig:'Figure S149',page:193,
+ items:[0,8,24,40].map(h=>['time-'+name+'-'+h,h?'+'+h+' frames':'Original start',(h/24).toFixed(2)+' s']),
+ headline:name==='east'?'Compare the four needle angles':name==='warm'?'Check the height of the piston':'When do the gliders touch?',
+ body:'Each view is a fresh generation from a different start time. Press Event to compare the four responses at the same video frame. Then switch between the simulator guide and the generated videos.',
+ foot:'The graph tracks the original start. The imposed wait changes simulated time. It is separate from model latency. Shaded RGB guide, seed 7919.',unit:o.unit,ylim:o.ylim}
+}
+studies.push(retiming('east'));
+function intervention(eye){
+ const names=['','B','C','D'];
+ return {id:'command',name:'One action changes',title:'What if A holds still?',sub:'Four players catch a ball on a sheet. In the second replay, A keeps one corner fixed. The other three players make the same movements in both replays.',page:194,fig:'Figure S150',at:46,
+ items:[['catch-'+eye+'-all','All four move','View '+names[eye]],['catch-'+eye+'-hold','A stays fixed','View '+names[eye]]],
+ headline:'One ball, three witnesses',
+ body:'Pause at Event. In the replay with A fixed the ball rolls toward the lower right of B’s view and to the left of C’s. D sees it slip behind the edge of the sheet. Use Observer to switch viewpoints at the same instant.',
+ foot:'The plot shows horizontal distance from the initial center of the sheet in both simulations. It uses solver positions. The clips share a camera path, prompt, starting image and noise seed 42 within each pair. Shaded RGB guides.',unit:'m',ylim:[0,5]}
+}
+studies.push(intervention('1'));
+studies.push({id:'colors',name:'Suit colors',title:'Can two views follow a color change?',sub:'Watch the person opposite each camera. As the ball rises, the players leave the frame. When the cameras come back down, the two suits have traded colors in the right column.',page:195,fig:'Figure S151',at:96,
+ items:[['hue-2-stay','Camera C','Original'],['hue-2-swap','Camera C','Switched'],['hue-3-stay','Camera D','Original'],['hue-3-swap','Camera D','Switched']],
+ headline:'What changes when the camera returns?',
+ body:'Pause at Event. The far player faces camera C in orange on the left and blue on the right. Camera D sees the opposite change. Only the chroma of two suits changed in the guide. The action, camera path, prompt and starting image stayed fixed.',
+ foot:'Shown here is the high toss, seed 2027, with priority (4,4,1). The bars average three scenes and three seeds at full chroma. Both views must identify the correct hue in both replays for the same player at the same instant. Each digit sets the guide weight for one denoising step.',
+ bars:'Paired accuracy by step weights · Table S160',values:[['4,4,1',54.3],['1,4,4',44.4],['4,1,4',22.2],['1,1,1',9.5]],digits:1});
+let viewing=false;
+let active,clips=[],epoch=0,ready=false,playing=false,frame=0;
+const fps=24,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function note(text){el('status').textContent=text}
+function plot(){
+ if(!active||active.bars)return;
+ const c=el('plot'),ctx=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight,r=Math.min(devicePixelRatio,2);
+ if(!w)return;c.width=w*r;c.height=h*r;ctx.scale(r,r);
+ const [lo,hi]=active.ylim,values=series[active.items[0][0]],xx=i=>44+(w-62)*i/120,yy=v=>11+(hi-v)*(h-42)/(hi-lo);
+ ctx.font='12px system-ui';ctx.lineWidth=1;ctx.strokeStyle='#354047';ctx.fillStyle='#afbec1';ctx.textAlign='right';
+ for(let a of [lo,(lo+hi)/2,hi]){ctx.fillText(a,36,yy(a)+4);ctx.beginPath();ctx.moveTo(xx(0),yy(a));ctx.lineTo(xx(120),yy(a));ctx.stroke()}
+ ctx.textAlign='center';for(let i=0;i<=5;i++)ctx.fillText(i+' s',xx(i*24),h-8);
+ function path(xs,col,style){ctx.strokeStyle=col;ctx.setLineDash(style);ctx.beginPath();xs.forEach((v,i)=>ctx.lineTo(xx(i),yy(v)));ctx.stroke();ctx.setLineDash([])}
+ ctx.lineWidth=2;path(values[1],'#80d9c9',[]);path(values[0],'#c5ced2',[4,5]);
+ ctx.strokeStyle='#819398';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(xx(frame),7);ctx.lineTo(xx(frame),h-26);ctx.stroke();
+ ctx.beginPath();ctx.fillStyle='#89dfcc';ctx.arc(xx(frame),yy(values[1][frame]),4.2,0,Math.PI*2);ctx.fill();
+}
+function show(k){frame=Math.max(0,Math.min(120,k));el('scrub').value=frame;el('read').textContent=(frame/fps).toFixed(2)+' s · '+String(frame).padStart(3,'0')+'/120';plot()}
+function seek(k){show(k);for(let v of clips)v.currentTime=(frame+.10)/fps}
+function pause(){playing=false;el('play').textContent='Play';clips.forEach(v=>v.pause())}
+async function start(){
+ if(!ready)return;
+ if(frame===120)seek(0);
+ const seq=epoch;
+ try{playing=true;el('play').textContent='Pause';await Promise.all(clips.map(v=>v.play()));if(seq===epoch)note('')}
+ catch(e){if(seq===epoch&&playing){pause();note('Press Play to start all views.')}}
+}
+function scrub(k){pause();seek(k)}
+function tick(){
+ if(ready&&playing&&clips.length){
+  const base=clips[0],t=base.currentTime;
+  if(base.ended||t>=121/24-.018){seek(0);start()}
+  else{const k=Math.floor(t*fps);if(k!==frame)show(k);
+   for(const v of clips.slice(1))if(!v.seeking&&v.readyState>=2&&Math.abs(v.currentTime-t)>.068)v.currentTime=t}
+ }
+ requestAnimationFrame(tick)
+}
+async function openCase(o,resume=null){
+ if(o.id==='timing')o=retiming(el('device').value);
+ el('chooser').hidden=o.id!=='timing';
+ const command=o.id==='command';
+ if(command)o=intervention(el('eye').value);
+ el('observer').hidden=!command;
+ el('line1').textContent=command?'All move':'Simulator';el('line2').textContent=command?'A fixed':'CSVR readout';
+ el('plot').setAttribute('aria-label',command?'Simulated ball distance with all corners moving or corner A fixed':'Simulated and measured positions over five seconds');
+ if(!resume)viewing=false;
+ el('guide').setAttribute('aria-pressed',String(viewing));el('model').setAttribute('aria-pressed',String(!viewing));
+ el('viewlabel').textContent=viewing?'Guide preview · same frame indices':'Student · 3 steps';
+ const turn=++epoch;
+ pause();clips.forEach(v=>{v.removeAttribute('src');v.load()});clips=[];ready=false;active=o;note('');
+ history.replaceState(null,'','#'+o.id);
+ for(let b of el('cases').children)b.setAttribute('aria-pressed',b.dataset.key===o.id?'true':'false');
+ el('heading').textContent=o.title;el('subtitle').textContent=o.sub;el('paper').textContent=o.fig+' ↗';el('paper').href='../latest.pdf#page='+o.page;
+ el('title').textContent=o.headline;el('reading').textContent=o.body;el('note').textContent=o.foot+(o.id==='timing'||command||o.id==='colors'?'':o.bars?' Displayed seed 42.':' Shaded RGB guide, seed 2027.');
+ el('stage').className=['','','','three','four'][o.items.length];
+ el('chart').hidden=!!o.bars;el('bars').replaceChildren();el('unit').textContent=o.unit||'';
+ if(o.bars){let head=document.createElement('div');head.textContent=o.bars;head.className='info';el('bars').append(head);for(const [name,x]of o.values){let row=document.createElement('div');row.className='row';row.innerHTML='<span>'+name+'</span><i><em style="width:'+x+'%"></em></i><b>'+x.toFixed(o.digits)+'%</b>';el('bars').append(row)}}
+ el('stage').replaceChildren();show(0);
+ const loads=o.items.map(([name,label,param])=>{
+  const fig=document.createElement('figure'),cap=document.createElement('figcaption'),v=document.createElement('video');
+  cap.innerHTML='<b>'+label+'</b><small>'+param+'</small>';v.muted=true;v.playsInline=true;v.preload='auto';v.setAttribute('aria-label',label+' · '+param);
+  fig.append(cap,v);clips.push(v);el('stage').append(fig);
+  const p=new Promise((yes,no)=>{v.onloadeddata=yes;v.onerror=no});v.src='media/'+(viewing?'g-':'')+name+'.mp4';return p});
+ try{await Promise.all(loads)}catch(e){if(turn===epoch)note('A clip could not be loaded. Check that the media folder is present.');return}
+ if(turn!==epoch)return;ready=true;
+ if(resume){seek(resume.k);if(resume.was)await start()}
+ else if(reduce)scrub(o.at);else await start()
+}
+for(let o of studies){let b=document.createElement('button');b.type='button';b.textContent=o.name;b.dataset.key=o.id;b.onclick=()=>openCase(o);el('cases').append(b)}
+function mode(isGuide){
+ if(viewing===isGuide||!ready)return;
+ viewing=isGuide;
+ openCase(active,{k:frame,was:playing})
+}
+el('model').onclick=()=>mode(false);el('guide').onclick=()=>mode(true);
+el('eye').onchange=()=>openCase(intervention(el('eye').value),{k:frame,was:playing});
+el('device').onchange=()=>openCase(retiming(el('device').value),{k:frame,was:playing});
+el('play').onclick=()=>playing?scrub(frame):start();el('prev').onclick=()=>scrub(frame-1);el('next').onclick=()=>scrub(frame+1);el('moment').onclick=()=>scrub(active.at);el('scrub').oninput=e=>scrub(+e.target.value);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)scrub(frame)});
+window.addEventListener('resize',plot);
+openCase(studies.find(c=>c.id===location.hash.slice(1))||studies[0]);tick();
+</script></body></html>

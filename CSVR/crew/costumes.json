@@ -1,0 +1,572 @@
+{
+  "time": "2026-12-15T16:44:59.605984+00:00",
+  "blocks": [
+    {
+      "scene": "tide",
+      "condition": "rgb",
+      "seed": 42,
+      "guide": {
+        "n": 1240,
+        "correct": 1162,
+        "accuracy": 93.71,
+        "all_frames": 42,
+        "joint_n": 120,
+        "misses": 0
+      },
+      "est": {
+        "n": 1240,
+        "correct": 1187,
+        "accuracy": 95.726,
+        "all_frames": 79,
+        "joint_n": 120,
+        "misses": 1
+      }
+    },
+    {
+      "scene": "pool",
+      "condition": "rgb",
+      "seed": 42,
+      "guide": {
+        "n": 1338,
+        "correct": 1338,
+        "accuracy": 100.0,
+        "all_frames": 120,
+        "joint_n": 120,
+        "misses": 0
+      },
+      "est": {
+        "n": 1338,
+        "correct": 1334,
+        "accuracy": 99.701,
+        "all_frames": 117,
+        "joint_n": 120,
+        "misses": 2
+      }
+    },
+    {
+      "scene": "lift",
+      "condition": "rgb",
+      "seed": 42,
+      "guide": {
+        "n": 966,
+        "correct": 887,
+        "accuracy": 91.822,
+        "all_frames": 4,
+        "joint_n": 83,
+        "misses": 79
+      },
+      "est": {
+        "n": 966,
+        "correct": 860,
+        "accuracy": 89.027,
+        "all_frames": 12,
+        "joint_n": 83,
+        "misses": 98
+      }
+    },
+    {
+      "scene": "tide",
+      "condition": "gray",
+      "seed": 42,
+      "guide": {
+        "n": 1240,
+        "correct": 1162,
+        "accuracy": 93.71,
+        "all_frames": 42,
+        "joint_n": 120,
+        "misses": 0
+      },
+      "est": {
+        "n": 1240,
+        "correct": 1227,
+        "accuracy": 98.952,
+        "all_frames": 109,
+        "joint_n": 120,
+        "misses": 5
+      }
+    },
+    {
+      "scene": "tide",
+      "condition": "soft",
+      "seed": 42,
+      "guide": {
+        "n": 1240,
+        "correct": 1162,
+        "accuracy": 93.71,
+        "all_frames": 42,
+        "joint_n": 120,
+        "misses": 0
+      },
+      "est": {
+        "n": 1240,
+        "correct": 1202,
+        "accuracy": 96.935,
+        "all_frames": 93,
+        "joint_n": 120,
+        "misses": 2
+      }
+    },
+    {
+      "scene": "tide",
+      "condition": "vivid",
+      "seed": 42,
+      "guide": {
+        "n": 1240,
+        "correct": 1162,
+        "accuracy": 93.71,
+        "all_frames": 42,
+        "joint_n": 120,
+        "misses": 0
+      },
+      "est": {
+        "n": 1240,
+        "correct": 1169,
+        "accuracy": 94.274,
+        "all_frames": 62,
+        "joint_n": 120,
+        "misses": 1
+      }
+    },
+    {
+      "scene": "tide",
+      "condition": "clay",
+      "seed": 42,
+      "guide": {
+        "n": 1240,
+        "correct": 1162,
+        "accuracy": 93.71,
+        "all_frames": 42,
+        "joint_n": 120,
+        "misses": 0
+      },
+      "est": {
+        "n": 1240,
+        "correct": 1217,
+        "accuracy": 98.145,
+        "all_frames": 105,
+        "joint_n": 120,
+        "misses": 2
+      }
+    },
+    {
+      "scene": "pool",
+      "condition": "gray",
+      "seed": 42,
+      "guide": {
+        "n": 1338,
+        "correct": 1338,
+        "accuracy": 100.0,
+        "all_frames": 120,
+        "joint_n": 120,
+        "misses": 0
+      },
+      "est": {
+        "n": 1338,
+        "correct": 447,
+        "accuracy": 33.408,
+        "all_frames": 9,
+        "joint_n": 120,
+        "misses": 331
+      }
+    },
+    {
+      "scene": "pool",
+      "condition": "clay",
+      "seed": 42,
+      "guide": {
+        "n": 1338,
+        "correct": 1338,
+        "accuracy": 100.0,
+        "all_frames": 120,
+        "joint_n": 120,
+        "misses": 0
+      },
+      "est": {
+        "n": 1338,
+        "correct": 580,
+        "accuracy": 43.348,
+        "all_frames": 9,
+        "joint_n": 120,
+        "misses": 51
+      }
+    },
+    {
+      "scene": "lift",
+      "condition": "gray",
+      "seed": 42,
+      "guide": {
+        "n": 966,
+        "correct": 887,
+        "accuracy": 91.822,
+        "all_frames": 4,
+        "joint_n": 83,
+        "misses": 79
+      },
+      "est": {
+        "n": 966,
+        "correct": 759,
+        "accuracy": 78.571,
+        "all_frames": 0,
+        "joint_n": 83,
+        "misses": 73
+      }
+    },
+    {
+      "scene": "lift",
+      "condition": "clay",
+      "seed": 42,
+      "guide": {
+        "n": 966,
+        "correct": 887,
+        "accuracy": 91.822,
+        "all_frames": 4,
+        "joint_n": 83,
+        "misses": 79
+      },
+      "est": {
+        "n": 966,
+        "correct": 626,
+        "accuracy": 64.803,
+        "all_frames": 0,
+        "joint_n": 83,
+        "misses": 68
+      }
+    },
+    {
+      "scene": "tide",
+      "condition": "rgb",
+      "seed": 2027,
+      "guide": {
+        "n": 1240,
+        "correct": 1162,
+        "accuracy": 93.71,
+        "all_frames": 42,
+        "joint_n": 120,
+        "misses": 0
+      },
+      "est": {
+        "n": 1240,
+        "correct": 1195,
+        "accuracy": 96.371,
+        "all_frames": 84,
+        "joint_n": 120,
+        "misses": 1
+      }
+    },
+    {
+      "scene": "tide",
+      "condition": "gray",
+      "seed": 2027,
+      "guide": {
+        "n": 1240,
+        "correct": 1162,
+        "accuracy": 93.71,
+        "all_frames": 42,
+        "joint_n": 120,
+        "misses": 0
+      },
+      "est": {
+        "n": 1240,
+        "correct": 1228,
+        "accuracy": 99.032,
+        "all_frames": 110,
+        "joint_n": 120,
+        "misses": 4
+      }
+    },
+    {
+      "scene": "tide",
+      "condition": "clay",
+      "seed": 2027,
+      "guide": {
+        "n": 1240,
+        "correct": 1162,
+        "accuracy": 93.71,
+        "all_frames": 42,
+        "joint_n": 120,
+        "misses": 0
+      },
+      "est": {
+        "n": 1240,
+        "correct": 1221,
+        "accuracy": 98.468,
+        "all_frames": 105,
+        "joint_n": 120,
+        "misses": 3
+      }
+    },
+    {
+      "scene": "pool",
+      "condition": "rgb",
+      "seed": 2027,
+      "guide": {
+        "n": 1338,
+        "correct": 1338,
+        "accuracy": 100.0,
+        "all_frames": 120,
+        "joint_n": 120,
+        "misses": 0
+      },
+      "est": {
+        "n": 1338,
+        "correct": 1334,
+        "accuracy": 99.701,
+        "all_frames": 117,
+        "joint_n": 120,
+        "misses": 3
+      }
+    },
+    {
+      "scene": "pool",
+      "condition": "gray",
+      "seed": 2027,
+      "guide": {
+        "n": 1338,
+        "correct": 1338,
+        "accuracy": 100.0,
+        "all_frames": 120,
+        "joint_n": 120,
+        "misses": 0
+      },
+      "est": {
+        "n": 1338,
+        "correct": 412,
+        "accuracy": 30.792,
+        "all_frames": 9,
+        "joint_n": 120,
+        "misses": 580
+      }
+    },
+    {
+      "scene": "pool",
+      "condition": "clay",
+      "seed": 2027,
+      "guide": {
+        "n": 1338,
+        "correct": 1338,
+        "accuracy": 100.0,
+        "all_frames": 120,
+        "joint_n": 120,
+        "misses": 0
+      },
+      "est": {
+        "n": 1338,
+        "correct": 483,
+        "accuracy": 36.099,
+        "all_frames": 9,
+        "joint_n": 120,
+        "misses": 239
+      }
+    },
+    {
+      "scene": "lift",
+      "condition": "rgb",
+      "seed": 2027,
+      "guide": {
+        "n": 966,
+        "correct": 887,
+        "accuracy": 91.822,
+        "all_frames": 4,
+        "joint_n": 83,
+        "misses": 79
+      },
+      "est": {
+        "n": 966,
+        "correct": 854,
+        "accuracy": 88.406,
+        "all_frames": 7,
+        "joint_n": 83,
+        "misses": 105
+      }
+    },
+    {
+      "scene": "lift",
+      "condition": "gray",
+      "seed": 2027,
+      "guide": {
+        "n": 966,
+        "correct": 887,
+        "accuracy": 91.822,
+        "all_frames": 4,
+        "joint_n": 83,
+        "misses": 79
+      },
+      "est": {
+        "n": 966,
+        "correct": 675,
+        "accuracy": 69.876,
+        "all_frames": 0,
+        "joint_n": 83,
+        "misses": 117
+      }
+    },
+    {
+      "scene": "lift",
+      "condition": "clay",
+      "seed": 2027,
+      "guide": {
+        "n": 966,
+        "correct": 887,
+        "accuracy": 91.822,
+        "all_frames": 4,
+        "joint_n": 83,
+        "misses": 79
+      },
+      "est": {
+        "n": 966,
+        "correct": 565,
+        "accuracy": 58.489,
+        "all_frames": 0,
+        "joint_n": 83,
+        "misses": 134
+      }
+    },
+    {
+      "scene": "pool",
+      "condition": "soft",
+      "seed": 42,
+      "guide": {
+        "n": 1338,
+        "correct": 1338,
+        "accuracy": 100.0,
+        "all_frames": 120,
+        "joint_n": 120,
+        "misses": 0
+      },
+      "est": {
+        "n": 1338,
+        "correct": 1328,
+        "accuracy": 99.253,
+        "all_frames": 112,
+        "joint_n": 120,
+        "misses": 9
+      }
+    },
+    {
+      "scene": "lift",
+      "condition": "soft",
+      "seed": 42,
+      "guide": {
+        "n": 966,
+        "correct": 887,
+        "accuracy": 91.822,
+        "all_frames": 4,
+        "joint_n": 83,
+        "misses": 79
+      },
+      "est": {
+        "n": 966,
+        "correct": 862,
+        "accuracy": 89.234,
+        "all_frames": 18,
+        "joint_n": 83,
+        "misses": 93
+      }
+    },
+    {
+      "scene": "tide",
+      "condition": "soft",
+      "seed": 2027,
+      "guide": {
+        "n": 1240,
+        "correct": 1162,
+        "accuracy": 93.71,
+        "all_frames": 42,
+        "joint_n": 120,
+        "misses": 0
+      },
+      "est": {
+        "n": 1240,
+        "correct": 1201,
+        "accuracy": 96.855,
+        "all_frames": 89,
+        "joint_n": 120,
+        "misses": 2
+      }
+    },
+    {
+      "scene": "pool",
+      "condition": "soft",
+      "seed": 2027,
+      "guide": {
+        "n": 1338,
+        "correct": 1338,
+        "accuracy": 100.0,
+        "all_frames": 120,
+        "joint_n": 120,
+        "misses": 0
+      },
+      "est": {
+        "n": 1338,
+        "correct": 1226,
+        "accuracy": 91.629,
+        "all_frames": 21,
+        "joint_n": 120,
+        "misses": 101
+      }
+    },
+    {
+      "scene": "lift",
+      "condition": "soft",
+      "seed": 2027,
+      "guide": {
+        "n": 966,
+        "correct": 887,
+        "accuracy": 91.822,
+        "all_frames": 4,
+        "joint_n": 83,
+        "misses": 79
+      },
+      "est": {
+        "n": 966,
+        "correct": 866,
+        "accuracy": 89.648,
+        "all_frames": 19,
+        "joint_n": 83,
+        "misses": 93
+      }
+    },
+    {
+      "scene": "tide",
+      "condition": "rgb",
+      "seed": 4101,
+      "guide": {
+        "n": 1240,
+        "correct": 1162,
+        "accuracy": 93.71,
+        "all_frames": 42,
+        "joint_n": 120,
+        "misses": 0
+      },
+      "est": {
+        "n": 1240,
+        "correct": 1190,
+        "accuracy": 95.968,
+        "all_frames": 81,
+        "joint_n": 120,
+        "misses": 1
+      }
+    },
+    {
+      "scene": "tide",
+      "condition": "soft",
+      "seed": 4101,
+      "guide": {
+        "n": 1240,
+        "correct": 1162,
+        "accuracy": 93.71,
+        "all_frames": 42,
+        "joint_n": 120,
+        "misses": 0
+      },
+      "est": {
+        "n": 1240,
+        "correct": 1194,
+        "accuracy": 96.29,
+        "all_frames": 85,
+        "joint_n": 120,
+        "misses": 1
+      }
+    }
+  ]
+}

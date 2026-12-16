@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="CSVR turns one shared simulation into a stream of rendered video for each player. Watch the demo and compare synchronized camera views.">
+  <link rel="canonical" href="https://yisuanwang.github.io/CSVR/">
+  <link rel="alternate" type="application/x-bibtex" href="CSVR.bib" title="CSVR BibTeX">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CSVR: Code as a World Simulator, Video Models as Real-Time Renderers">
+  <meta property="og:description" content="One simulation, one video stream per player. Explore synchronized interactions and physical responses.">
+  <meta property="og:image" content="https://yisuanwang.github.io/CSVR/film.jpg">
+  <meta property="og:url" content="https://yisuanwang.github.io/CSVR/">
+  <meta name="citation_title" content="CSVR: Code as a World Simulator, Video Models as Real-Time Renderers">
+  <meta name="citation_author" content="Chen, Junhao">
+  <meta name="citation_author" content="Zhang, Saining">
+  <meta name="citation_author" content="Xiao, Weiqing">
+  <meta name="citation_author" content="Chen, Mingjin">
+  <meta name="citation_author" content="Lyu, Yuanbo">
+  <meta name="citation_author" content="Gui, Ke">
+  <meta name="citation_author" content="Zhang, Henghaofan">
+  <meta name="citation_author" content="Sun, Mingze">
+  <meta name="citation_author" content="Weng, Jiawei">
+  <meta name="citation_author" content="Luo, Renkai">
+  <meta name="citation_author" content="Qian, Rui">
+  <meta name="citation_author" content="Guo, Jiarui">
+  <meta name="citation_author" content="Dang, Zichen">
+  <meta name="citation_author" content="Zhang, Zongzheng">
+  <meta name="citation_author" content="Li, Chaojian">
+  <meta name="citation_author" content="Zhao, Hao">
+  <meta name="citation_date" content="2026/12/15">
+  <meta name="citation_arxiv_id" content="2612.25010">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.25010">
+  <title>CSVR: Code as a World Simulator, Video Models as Real-Time Renderers</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+  <style>
+    .project-authors { margin: 1.1rem 0 .45rem; font-size: 1rem; line-height: 1.65; }
+    .project-authors span { display: inline-block; }
+    .project-authors sup { color: #81c6bd; }
+    .project-affiliations { font-size: .9rem; line-height: 1.5; color: #b8bec8; }
+    .footer { flex-wrap: wrap; justify-content: flex-start; column-gap: 1.45rem; }
+    @media(max-width: 740px) { .footer {display:grid; grid-template-columns:repeat(2,minmax(0,1fr))} .hero-actions {row-gap:.68rem} }
+    /* mobile feature */
+    @media (max-width:740px) {
+      .hero {grid-template-columns:minmax(0,1fr);gap:14px}
+      .hero-copy {display:contents}
+      .hero-copy .thesis, .hero-copy .project-authors, .hero-copy .project-affiliations,
+      .hero-copy .introduction, .hero .hero-actions {margin:0}
+      .hero h1 {order:0;margin:0}
+      .hero .thesis {order:1}
+      .hero .feature {order:2}
+      .hero .hero-actions {order:3}
+      .hero .introduction {order:4}
+      .hero .project-authors {order:5;font-size:.91rem}
+      .hero .project-affiliations {order:6;font-size:.8rem}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="wordmark" href="#main">CSVR</a>
+      <nav aria-label="Project navigation">
+        <a href="#highlights">Highlights</a>
+        <a href="#film">Film</a>
+        <a href="#comparisons">Comparisons</a>
+        <a href="experiments.html">Experiments</a>
+        <a href="code.html">Code &amp; citation</a>
+        <a class="paper-nav" href="latest.pdf" target="_blank" rel="noopener">Paper &amp; appendix</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell" id="main">
+    <section class="opening" id="highlights" aria-label="Featured demonstrations">
+      <div class="hero">
+        <div class="hero-copy">
+          <h1>CSVR</h1>
+          <p class="thesis">Code as a World Simulator,<br>Video Models as Real-Time Renderers</p>
+          <p class="project-authors"><span>Junhao Chen<sup>1</sup></span>, <span>Saining Zhang<sup>2</sup></span>, <span>Weiqing Xiao<sup>3</sup></span>, <span>Mingjin Chen<sup>4</sup></span>, <span>Yuanbo Lyu<sup>1</sup></span>, <span>Ke Gui<sup>1</sup></span>, <span>Henghaofan Zhang<sup>1</sup></span>, <span>Mingze Sun<sup>1</sup></span>, <span>Jiawei Weng<sup>2</sup></span>, <span>Renkai Luo<sup>1</sup></span>, <span>Rui Qian<sup>2</sup></span>, <span>Jiarui Guo<sup>1</sup></span>, <span>Zichen Dang<sup>4</sup></span>, <span>Zongzheng Zhang<sup>1</sup></span>, <span>Chaojian Li<sup>5</sup></span>, <span>Hao Zhao<sup>1†</sup></span></p>
+          <p class="project-affiliations"><sup>1</sup>Tsinghua University · <sup>2</sup>Nanyang Technological University · <sup>3</sup>Nanjing University · <sup>4</sup>The Hong Kong Polytechnic University · <sup>5</sup>The Hong Kong University of Science and Technology<br>† Corresponding author</p>
+          <p class="introduction">Code updates one shared 3D world. Each player’s camera renders a coarse RGB view, which a causal video model turns into a detailed video stream.</p>
+          <div class="hero-actions">
+            <a id="watch-film" class="button primary" href="#film">Watch demo · 2:44</a>
+            <a class="text-link" href="https://arxiv.org/abs/2612.25010">arXiv 2612.25010</a>
+            <a class="text-link" href="code.html">Code</a>
+            <a class="text-link" href="code.html#citation">BibTeX</a>
+            <a class="text-link" href="#results">Results</a>
+            <a class="text-link" href="responses/index.html">Physical responses</a>
+            <a class="text-link" href="crew/index.html">Four-player study</a>
+          </div>
+        </div>
+        <figure class="feature" id="feature">
+          <div class="feature-screen">
+            <video id="feature-video" muted autoplay playsinline preload="auto"
+              poster="assets/c23a957eb8c7bd7a.jpg" src="assets/819cb66fe3634ee3.mp4" aria-label="Port Meridian"></video>
+            <div class="feature-shade" aria-hidden="true"></div>
+            <span id="feature-kind" class="feature-kind">Two drivers</span>
+          </div>
+          <progress id="feature-progress" value="0" max="1" aria-label="Highlight progress"></progress>
+          <figcaption class="feature-footer">
+            <div>
+              <h2 id="feature-title">Port Meridian</h2>
+              <p id="feature-note">The red coupe opens a gap in a stack of cargo. Switch to the pursuit driver to inspect the gap.</p>
+            </div>
+            <button class="button quiet" id="reel-toggle" type="button">Pause highlights</button>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="reel" id="reel" role="group" aria-label="Choose a highlight"></div>
+    </section>
+
+    <section class="film-section section" id="film" aria-labelledby="film-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="film-title">The demo film</h2>
+          <p>2 min 44 s · 1080p · English narration and captions</p>
+        </div>
+        <a href="demo.mp4" class="text-link" download>Download MP4</a>
+        <a class="text-link" href="demo.vtt" download>English captions</a>
+      </div>
+      <div class="film-layout">
+        <video class="film-video" id="film-video" src="demo.mp4" poster="film.jpg"
+          controls playsinline preload="metadata" aria-label="CSVR narrated film">
+          <track kind="captions" src="demo.vtt" srclang="en" label="English">
+        </video>
+        <aside class="chapter-panel" aria-labelledby="chapter-heading">
+          <h3 id="chapter-heading">Chapters</h3>
+          <div id="chapters" class="chapters"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="comparison-section section" id="comparisons" aria-labelledby="comparison-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="comparison-title">Compare the outcomes</h2>
+          <p>Play aligned videos together or scrub to the same source time.</p>
+        </div>
+      </div>
+      <div id="compare-tabs" class="compare-tabs" role="group" aria-label="Choose a comparison"></div>
+      <div class="compare-panel">
+        <p id="compare-note"></p>
+        <div id="compare-media" class="compare-media"></div>
+        <div class="compare-toolbar">
+          <button class="button quiet" id="compare-toggle" type="button">Play together</button>
+          <input id="compare-time" type="range" min="0" max="0" step="0.0416667" value="0" aria-label="Comparison time" disabled>
+          <output id="compare-clock" for="compare-time">0.00 s</output>
+        </div>
+      </div>
+    </section>
+
+    <section class="section results" id="results" aria-labelledby="results-heading">
+      <div class="section-heading">
+        <h2 id="results-heading">What carries over from the simulation?</h2>
+        <a class="text-link" href="experiments.html">All experiments</a>
+      </div>
+      <div class="measurement">
+        <div>
+          <h3>Motion fidelity</h3>
+          <p>Across six worlds, we measure motion endpoint error in pixels where two simulator renders agree. Lower is better. <a href="latest.pdf#page=126">Table S89</a></p>
+        </div>
+        <dl class="scores">
+          <div class="best"><dt>Shaded coarse RGB</dt><dd>0.70</dd></div>
+          <div><dt>White mesh</dt><dd>0.87</dd></div>
+          <div><dt>Structural proxy</dt><dd>1.03</dd></div>
+        </dl>
+      </div>
+      <div class="findings">
+        <article>
+          <h3>Event timing</h3>
+          <p class="stat">40 / 48 <span>scenes</span></p>
+          <p>With simulation guides, CSVR recovers the correct timing in 40 WorldDraft scenes, compared with 19 using abstract guides. We rank 15 time offsets against a separate render.</p>
+          <a href="latest.pdf#page=176">Table S149</a>
+        </article>
+        <article>
+          <h3>Off-screen actions</h3>
+          <p class="stat">7 / 8 <span>settings</span></p>
+          <p>After a viewpoint change, a controller watching the video responds correctly to both outcomes in seven settings with current RGB guides, none with frozen object poses and all eight with white mesh.</p>
+          <a href="latest.pdf#page=6">Table 3</a>
+        </article>
+        <article>
+          <h3>Browser playback</h3>
+          <p class="stat">24.01 <span>FPS</span></p>
+          <p>On one H800, two denoising steps sustain 24.01 FPS at a median frame age of 1.62 s. A separate throughput test with pre-encoded guides reaches 25.45 FPS on two H800s.</p>
+          <div><a href="latest.pdf#page=80">Table S53</a> · <a href="latest.pdf#page=6">Table 1b</a></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <span class="wordmark">CSVR</span>
+    <a href="latest.pdf">Paper &amp; appendix</a>
+    <a href="demo.mp4">Film</a>
+    <a href="crew/index.html#compare">Four-player comparisons</a>
+    <a href="experiments.html">Experiment index</a>
+    <a href="https://arxiv.org/abs/2612.25010">arXiv</a>
+    <a href="https://github.com/yisuanwang/CSVR">GitHub</a>
+    <a href="code.html#citation">Cite CSVR</a>
+  </footer>
+  <script type="application/json" id="media-data">{"highlights":[{"title":"Port Meridian","category":"Two drivers","description":"The red coupe opens a gap in a stack of cargo. Switch to the pursuit driver to inspect the gap.","video":"assets/819cb66fe3634ee3.mp4","poster":"assets/c23a957eb8c7bd7a.jpg"},{"title":"Three sheets, one sphere","category":"NeDO · Layered fabric","description":"The upper sheet folds around the ball and draws the lower layers with it.","video":"assets/a9aa0189341a46ab.mp4","poster":"assets/403e573daacf1245.jpg"},{"title":"Flow around a pier","category":"Upstream · 0.55 m","description":"Two branches pass the orange pier and meet beyond it.","video":"assets/97852dffc5b528f6.mp4","poster":"assets/13df48267169771f.jpg"},{"title":"Through the wall","category":"MuJoCo · 30 blocks","description":"The brass bob opens a gap in the stack.","video":"assets/b103a027b725f5a0.mp4","poster":"assets/deb373b4af76394b.jpg"},{"title":"Covering a sphere","category":"Two-arm manipulation","description":"The sphere disappears under the cloth, but its outline remains visible.","video":"assets/429700a05ba6fe5b.mp4","poster":"assets/bb3318985b346205.jpg"},{"title":"Field on, field off","category":"Attraction and release","description":"The tray empties and then fills again.","video":"assets/f5ee05ddc611e9a2.mp4","poster":"assets/ad882a97edbe522e.jpg"},{"title":"Drawbridge crossing","category":"Two players","description":"The operator raises the span as the pilot approaches the canal crossing.","video":"assets/ac2f1c8d4a67a090.mp4","poster":"assets/2b27503be5d5048a.jpg"},{"title":"Silk and gold","category":"Cloth contact","description":"The sheet catches on the sphere. Its edges keep falling and settle on the floor.","video":"assets/6a4abb1856be8722.mp4","poster":"assets/8cfd587e65b2c084.jpg"},{"title":"The break","category":"Rigid bodies","description":"The white ball breaks the rack. Compare the pass under the same prompt below.","video":"assets/15b9602e6f23980c.mp4","poster":"assets/f490a43cf5a038da.jpg"},{"title":"Folding a towel","category":"Genesis cloth","description":"The free edge turns over as the grippers travel across the table.","video":"assets/230f9b97993f1e2d.mp4","poster":"assets/29f771d588790d6e.jpg"},{"title":"The blue scarf","category":"NeDO · Single sheet","description":"The cloth corners continue to slide after the center lands.","video":"assets/5899e4c81f65da84.mp4","poster":"assets/14a14091bf255834.jpg"},{"title":"Bending under gravity","category":"NeDO · Volumetric elasticity","description":"The free end bends while the clamp stays fixed.","video":"assets/35d6a38886c2420f.mp4","poster":"assets/c6d2e6cab29525a6.jpg"},{"title":"Loss of support","category":"Gravity and support","description":"The red load descends and the stack spreads across the floor.","video":"assets/92ce350738cc0090.mp4","poster":"assets/19aa96728764be12.jpg"},{"title":"Elastic rebound","category":"Compliant contact","description":"The surface sags during contact and flattens as the ball rises.","video":"assets/7032e37601c829f1.mp4","poster":"assets/82d2a564c1698844.jpg"},{"title":"Blue Gorge spillway","category":"Multiplayer and fluids","description":"Two keepers release the gate, and the water moves the floats downstream.","video":"assets/9027568bc6e0e5cd.mp4","poster":"assets/03a22cd890fc5d14.webp"},{"title":"A longer reach","category":"Robot manipulation","description":"A shift of nine centimeters changes where the cube lands. The top plate tips off the stack.","video":"assets/f512af4e7af9e204.mp4","poster":"assets/429f65e8592310a0.jpg"},{"title":"First rebound","category":"Elastic contact","description":"The membrane deflects as the orange ball compresses and rebounds.","video":"assets/6febccfb69d3a569.mp4","poster":"assets/ee72f5f81e7aa022.jpg"},{"title":"Levee breach","category":"Fluid–structure simulation","description":"The same inflow pushes blocks from the thin barrier while the reinforced barrier holds.","video":"assets/872d265c6e5bbd99.mp4","poster":"assets/63875e979c99d3f8.webp"},{"title":"Lily pond","category":"Surface waves","description":"The ball displaces water and a wave travels toward the lily pads.","video":"assets/fc8293cf3c50ddf6.mp4","poster":"assets/7d7f6e4dcf5e22af.jpg"},{"title":"Last light","category":"Wind response","description":"A gust bends the poppies and their stems spring back.","video":"assets/e31f55e3f3236034.mp4","poster":"assets/8620248ff1603eda.jpg"},{"title":"Wind-loaded fabric","category":"Cloth simulation","description":"A gust lifts the free edge of the fabric while the top stays attached to the frame.","video":"assets/fe62a9375756517a.mp4","poster":"assets/3ef8455df9ac0975.webp"},{"title":"Coastal encounter","category":"Shared-world interaction","description":"Two independently rendered viewpoints observe the same simulated creature reaction.","video":"assets/3d046ea008343525.mp4","poster":"assets/9d506ac0de2dc99f.webp"},{"title":"Fire suppression","category":"Action and consequence","description":"The spray reaches the car. The flame disappears as the camera keeps moving.","video":"assets/fdd5c8868bbbf824.mp4","poster":"assets/d01548f8f6b2d806.webp"},{"title":"Mosswater Aqueduct","category":"Moving camera","description":"Stone arches and railings stay in place as the camera moves down the passage.","video":"assets/68b1f5933badce66.mp4","poster":"assets/c3e517cb836cb477.webp"},{"title":"Rigid-body contact chain","category":"Rigid-body simulation","description":"The ball reaches the row of plates. The isolated plate stays upright.","video":"assets/ffd490bfbe272a0b.mp4","poster":"assets/2fd0fcaf8b6e9eed.webp"},{"title":"Soft impact","category":"Soft-body simulation","description":"The green elastic body deforms on impact and displaces the loose blocks.","video":"assets/2b47437c9ed9efb1.mp4","poster":"assets/bc73b560dc4a3b8c.webp"}],"chapters":[{"title":"CSVR","start":0.0},{"title":"Two keepers, one gate","start":8.0},{"title":"Four players and three guides","start":37.125},{"title":"Cloth, foliage and contact","start":56.916666666666664},{"title":"Fire and flood barriers","start":95.75},{"title":"Moving cameras","start":112.83333333333333},{"title":"Renderer comparison","start":132.25},{"title":"Real-time playback","start":141.95833333333334}],"comparisons":[{"title":"Three sheets, one sphere","note":"The upper sheet folds around the ball and draws the lower layers with it.","tracks":[{"label":"Coarse RGB","video":"assets/b973c52b7afe53a8.mp4","poster":"assets/e717630e596fc2f7.jpg"},{"label":"CSVR","video":"assets/a9aa0189341a46ab.mp4","poster":"assets/403e573daacf1245.jpg"}]},{"title":"Gray vs RGB","note":"Only the guide materials change. At 0.92 s, watch where the water front reaches the pier.","tracks":[{"label":"CSVR from gray","video":"assets/74cdda2b708ec185.mp4","poster":"assets/64ab6d0c606e16b3.jpg"},{"label":"CSVR from RGB","video":"assets/d953e29a7d11d776.mp4","poster":"assets/d449a527d48871bb.jpg"}]},{"title":"Flow around a pier","note":"Two branches pass the orange pier and meet beyond it.","tracks":[{"label":"Coarse RGB","video":"assets/f10d702956c0d3ea.mp4","poster":"assets/0282ce7a38739fdc.jpg"},{"label":"CSVR","video":"assets/97852dffc5b528f6.mp4","poster":"assets/13df48267169771f.jpg"}]},{"title":"Through the wall","note":"The brass bob opens a gap in the stack.","tracks":[{"label":"Coarse RGB","video":"assets/0ffc584b0e3c5bb5.mp4","poster":"assets/58dd76a6e8b8ac95.jpg"},{"label":"CSVR","video":"assets/b103a027b725f5a0.mp4","poster":"assets/deb373b4af76394b.jpg"}]},{"title":"Covering a sphere","note":"The sphere disappears under the cloth, but its outline remains visible.","tracks":[{"label":"Coarse RGB","video":"assets/10195b9208d4344a.mp4","poster":"assets/52f015377c94c3b5.jpg"},{"label":"CSVR","video":"assets/429700a05ba6fe5b.mp4","poster":"assets/bb3318985b346205.jpg"}]},{"title":"Field on, field off","note":"The tray empties and then fills again.","tracks":[{"label":"Coarse RGB","video":"assets/4d9429eac74f9cd0.mp4","poster":"assets/c9d5fd0801d2a491.jpg"},{"label":"CSVR","video":"assets/f5ee05ddc611e9a2.mp4","poster":"assets/ad882a97edbe522e.jpg"}]},{"title":"Two drivers at the cargo terminal","note":"Two cameras on the same simulated event. The lead car strikes the center stack at 2.20 seconds.","tracks":[{"label":"Lead car","video":"assets/819cb66fe3634ee3.mp4","poster":"assets/c23a957eb8c7bd7a.jpg"},{"label":"Pursuit car","video":"assets/89c7c65deebc5d60.mp4","poster":"assets/edd5c9a75ae31ef0.jpg"}]},{"title":"Three guide types","note":"The fabric clips share a simulator trajectory, camera, opening image, prompt and generation seed.","tracks":[{"label":"Shaded coarse RGB","video":"assets/fe62a9375756517a.mp4","poster":"assets/3ef8455df9ac0975.webp"},{"label":"White mesh","video":"assets/2bbba1d3f8b631ce.mp4","poster":"assets/26c06d1a4a68ecbd.webp"},{"label":"Structural proxy","video":"assets/ea417d52b5e2dbad.mp4","poster":"assets/af92dabfdda88811.webp"}]},{"title":"Folding a towel","note":"The free edge turns over as the grippers travel across the table.","tracks":[{"label":"Coarse RGB","video":"assets/ff635fae9e83dc8e.mp4","poster":"assets/d98a859337a9c0ea.jpg"},{"label":"CSVR","video":"assets/230f9b97993f1e2d.mp4","poster":"assets/29f771d588790d6e.jpg"}]},{"title":"Loss of support","note":"The red load descends and the stack spreads across the floor.","tracks":[{"label":"Coarse RGB","video":"assets/7f7092f7c5135dbf.mp4","poster":"assets/a9a3ff9fa2473150.jpg"},{"label":"CSVR","video":"assets/92ce350738cc0090.mp4","poster":"assets/19aa96728764be12.jpg"}]},{"title":"Two cue directions","note":"Both prompts request a break. Change only the simulated cue direction and the student shows two different outcomes.","tracks":[{"label":"Contact","video":"assets/15b9602e6f23980c.mp4","poster":"assets/f490a43cf5a038da.jpg"},{"label":"No contact","video":"assets/7c38ee319ff8cae2.mp4","poster":"assets/8684b4c9dcce6e10.jpg"}]},{"title":"Pursuit camera","note":"The same pursuit path, text, opening frame and noise seed. The lead driver changes course in the second run.","tracks":[{"label":"Impact","video":"assets/89c7c65deebc5d60.mp4","poster":"assets/edd5c9a75ae31ef0.jpg"},{"label":"Detour","video":"assets/ffc350cf3383f166.mp4","poster":"assets/d0922820dfb20e15.jpg"}]},{"title":"Coordinated crossing","note":"The operator raises both leaves. The pilot crosses the channel.","tracks":[{"label":"Pilot","video":"assets/ac2f1c8d4a67a090.mp4","poster":"assets/2b27503be5d5048a.jpg"},{"label":"Operator","video":"assets/417c1d29b0201263.mp4","poster":"assets/e17456acb4b50051.jpg"}]},{"title":"Nine centimeters","note":"The arm carries the cube across two different distances.","tracks":[{"label":"65 cm","video":"assets/1664b236eca36419.mp4","poster":"assets/9121c4a4764f1ae9.jpg"},{"label":"74 cm","video":"assets/f512af4e7af9e204.mp4","poster":"assets/429f65e8592310a0.jpg"}]},{"title":"Two player views","note":"Each view is rendered independently from the same native water release. Both clips use the offline teacher.","tracks":[{"label":"Player A","video":"assets/9027568bc6e0e5cd.mp4","poster":"assets/03a22cd890fc5d14.webp"},{"label":"Player B","video":"assets/adbf167b2bdd9a86.mp4","poster":"assets/3097ba391a82a7f3.webp"}]},{"title":"Levee resistance","note":"The flows share the same inflow. The reinforced barrier retains its position.","tracks":[{"label":"Thin barrier","video":"assets/872d265c6e5bbd99.mp4","poster":"assets/63875e979c99d3f8.webp"},{"label":"Reinforced barrier","video":"assets/f488e6f7a565bdd4.mp4","poster":"assets/73a2cef360cce87f.webp"}]},{"title":"Fire suppression","note":"Both branches start with the same camera and appearance. The spray reaches the fire in the applied branch.","tracks":[{"label":"Spray applied","video":"assets/fdd5c8868bbbf824.mp4","poster":"assets/d01548f8f6b2d806.webp"},{"label":"Spray withheld","video":"assets/b268c8686fdd2c8c.mp4","poster":"assets/f0a576f4a243b3b9.webp"}]}]}</script>
+</body>
+</html>

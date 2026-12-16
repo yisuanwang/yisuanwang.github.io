@@ -1,0 +1,626 @@
+{
+  "time": "2026-12-15T16:44:58.449427+00:00",
+  "blocks": [
+    {
+      "scene": "tide",
+      "condition": "rgb",
+      "seed": 42,
+      "est": {
+        "used": 120,
+        "errors_cm": 8.386,
+        "within10": 82,
+        "median_cm": 7.393
+      },
+      "guide": {
+        "used": 120,
+        "errors_cm": 8.741,
+        "within10": 75,
+        "median_cm": 7.902
+      },
+      "center": {
+        "used": 120,
+        "errors_cm": 13.371,
+        "within10": 33,
+        "median_cm": 11.921
+      }
+    },
+    {
+      "scene": "pool",
+      "condition": "rgb",
+      "seed": 42,
+      "est": {
+        "used": 120,
+        "errors_cm": 10.639,
+        "within10": 84,
+        "median_cm": 6.367
+      },
+      "guide": {
+        "used": 120,
+        "errors_cm": 8.334,
+        "within10": 89,
+        "median_cm": 6.05
+      },
+      "center": {
+        "used": 120,
+        "errors_cm": 15.763,
+        "within10": 18,
+        "median_cm": 16.799
+      }
+    },
+    {
+      "scene": "lift",
+      "condition": "rgb",
+      "seed": 42,
+      "est": {
+        "used": 120,
+        "errors_cm": 45.859,
+        "within10": 24,
+        "median_cm": 34.501
+      },
+      "guide": {
+        "used": 120,
+        "errors_cm": 23.852,
+        "within10": 65,
+        "median_cm": 8.917
+      },
+      "center": {
+        "used": 120,
+        "errors_cm": 61.363,
+        "within10": 3,
+        "median_cm": 72.131
+      }
+    },
+    {
+      "scene": "tide",
+      "condition": "gray",
+      "seed": 42,
+      "est": {
+        "used": 120,
+        "errors_cm": 6.728,
+        "within10": 95,
+        "median_cm": 6.711
+      },
+      "guide": {
+        "used": 120,
+        "errors_cm": 8.741,
+        "within10": 75,
+        "median_cm": 7.902
+      },
+      "center": {
+        "used": 120,
+        "errors_cm": 13.371,
+        "within10": 33,
+        "median_cm": 11.921
+      }
+    },
+    {
+      "scene": "tide",
+      "condition": "soft",
+      "seed": 42,
+      "est": {
+        "used": 120,
+        "errors_cm": 8.111,
+        "within10": 82,
+        "median_cm": 7.385
+      },
+      "guide": {
+        "used": 120,
+        "errors_cm": 8.741,
+        "within10": 75,
+        "median_cm": 7.902
+      },
+      "center": {
+        "used": 120,
+        "errors_cm": 13.371,
+        "within10": 33,
+        "median_cm": 11.921
+      }
+    },
+    {
+      "scene": "tide",
+      "condition": "vivid",
+      "seed": 42,
+      "est": {
+        "used": 120,
+        "errors_cm": 7.945,
+        "within10": 87,
+        "median_cm": 7.373
+      },
+      "guide": {
+        "used": 120,
+        "errors_cm": 8.741,
+        "within10": 75,
+        "median_cm": 7.902
+      },
+      "center": {
+        "used": 120,
+        "errors_cm": 13.371,
+        "within10": 33,
+        "median_cm": 11.921
+      }
+    },
+    {
+      "scene": "tide",
+      "condition": "clay",
+      "seed": 42,
+      "est": {
+        "used": 120,
+        "errors_cm": 8.67,
+        "within10": 78,
+        "median_cm": 8.751
+      },
+      "guide": {
+        "used": 120,
+        "errors_cm": 8.741,
+        "within10": 75,
+        "median_cm": 7.902
+      },
+      "center": {
+        "used": 120,
+        "errors_cm": 13.371,
+        "within10": 33,
+        "median_cm": 11.921
+      }
+    },
+    {
+      "scene": "pool",
+      "condition": "gray",
+      "seed": 42,
+      "est": {
+        "used": 120,
+        "errors_cm": 9.39,
+        "within10": 90,
+        "median_cm": 7.801
+      },
+      "guide": {
+        "used": 120,
+        "errors_cm": 8.334,
+        "within10": 89,
+        "median_cm": 6.05
+      },
+      "center": {
+        "used": 120,
+        "errors_cm": 15.763,
+        "within10": 18,
+        "median_cm": 16.799
+      }
+    },
+    {
+      "scene": "pool",
+      "condition": "clay",
+      "seed": 42,
+      "est": {
+        "used": 120,
+        "errors_cm": 11.204,
+        "within10": 76,
+        "median_cm": 8.607
+      },
+      "guide": {
+        "used": 120,
+        "errors_cm": 8.334,
+        "within10": 89,
+        "median_cm": 6.05
+      },
+      "center": {
+        "used": 120,
+        "errors_cm": 15.763,
+        "within10": 18,
+        "median_cm": 16.799
+      }
+    },
+    {
+      "scene": "lift",
+      "condition": "gray",
+      "seed": 42,
+      "est": {
+        "used": 119,
+        "errors_cm": 40.824,
+        "within10": 34,
+        "median_cm": 32.517
+      },
+      "guide": {
+        "used": 120,
+        "errors_cm": 23.852,
+        "within10": 65,
+        "median_cm": 8.917
+      },
+      "center": {
+        "used": 120,
+        "errors_cm": 61.363,
+        "within10": 3,
+        "median_cm": 72.131
+      }
+    },
+    {
+      "scene": "lift",
+      "condition": "clay",
+      "seed": 42,
+      "est": {
+        "used": 118,
+        "errors_cm": 33.42,
+        "within10": 49,
+        "median_cm": 19.147
+      },
+      "guide": {
+        "used": 120,
+        "errors_cm": 23.852,
+        "within10": 65,
+        "median_cm": 8.917
+      },
+      "center": {
+        "used": 120,
+        "errors_cm": 61.363,
+        "within10": 3,
+        "median_cm": 72.131
+      }
+    },
+    {
+      "scene": "tide",
+      "condition": "rgb",
+      "seed": 2027,
+      "est": {
+        "used": 120,
+        "errors_cm": 8.501,
+        "within10": 80,
+        "median_cm": 7.327
+      },
+      "guide": {
+        "used": 120,
+        "errors_cm": 8.741,
+        "within10": 75,
+        "median_cm": 7.902
+      },
+      "center": {
+        "used": 120,
+        "errors_cm": 13.371,
+        "within10": 33,
+        "median_cm": 11.921
+      }
+    },
+    {
+      "scene": "tide",
+      "condition": "gray",
+      "seed": 2027,
+      "est": {
+        "used": 120,
+        "errors_cm": 6.571,
+        "within10": 95,
+        "median_cm": 5.815
+      },
+      "guide": {
+        "used": 120,
+        "errors_cm": 8.741,
+        "within10": 75,
+        "median_cm": 7.902
+      },
+      "center": {
+        "used": 120,
+        "errors_cm": 13.371,
+        "within10": 33,
+        "median_cm": 11.921
+      }
+    },
+    {
+      "scene": "tide",
+      "condition": "clay",
+      "seed": 2027,
+      "est": {
+        "used": 120,
+        "errors_cm": 7.757,
+        "within10": 100,
+        "median_cm": 7.577
+      },
+      "guide": {
+        "used": 120,
+        "errors_cm": 8.741,
+        "within10": 75,
+        "median_cm": 7.902
+      },
+      "center": {
+        "used": 120,
+        "errors_cm": 13.371,
+        "within10": 33,
+        "median_cm": 11.921
+      }
+    },
+    {
+      "scene": "pool",
+      "condition": "rgb",
+      "seed": 2027,
+      "est": {
+        "used": 120,
+        "errors_cm": 9.434,
+        "within10": 95,
+        "median_cm": 6.246
+      },
+      "guide": {
+        "used": 120,
+        "errors_cm": 8.334,
+        "within10": 89,
+        "median_cm": 6.05
+      },
+      "center": {
+        "used": 120,
+        "errors_cm": 15.763,
+        "within10": 18,
+        "median_cm": 16.799
+      }
+    },
+    {
+      "scene": "pool",
+      "condition": "gray",
+      "seed": 2027,
+      "est": {
+        "used": 120,
+        "errors_cm": 7.313,
+        "within10": 98,
+        "median_cm": 5.278
+      },
+      "guide": {
+        "used": 120,
+        "errors_cm": 8.334,
+        "within10": 89,
+        "median_cm": 6.05
+      },
+      "center": {
+        "used": 120,
+        "errors_cm": 15.763,
+        "within10": 18,
+        "median_cm": 16.799
+      }
+    },
+    {
+      "scene": "pool",
+      "condition": "clay",
+      "seed": 2027,
+      "est": {
+        "used": 119,
+        "errors_cm": 10.799,
+        "within10": 83,
+        "median_cm": 8.3
+      },
+      "guide": {
+        "used": 120,
+        "errors_cm": 8.334,
+        "within10": 89,
+        "median_cm": 6.05
+      },
+      "center": {
+        "used": 120,
+        "errors_cm": 15.763,
+        "within10": 18,
+        "median_cm": 16.799
+      }
+    },
+    {
+      "scene": "lift",
+      "condition": "rgb",
+      "seed": 2027,
+      "est": {
+        "used": 120,
+        "errors_cm": 38.479,
+        "within10": 48,
+        "median_cm": 19.802
+      },
+      "guide": {
+        "used": 120,
+        "errors_cm": 23.852,
+        "within10": 65,
+        "median_cm": 8.917
+      },
+      "center": {
+        "used": 120,
+        "errors_cm": 61.363,
+        "within10": 3,
+        "median_cm": 72.131
+      }
+    },
+    {
+      "scene": "lift",
+      "condition": "gray",
+      "seed": 2027,
+      "est": {
+        "used": 120,
+        "errors_cm": 34.641,
+        "within10": 43,
+        "median_cm": 23.722
+      },
+      "guide": {
+        "used": 120,
+        "errors_cm": 23.852,
+        "within10": 65,
+        "median_cm": 8.917
+      },
+      "center": {
+        "used": 120,
+        "errors_cm": 61.363,
+        "within10": 3,
+        "median_cm": 72.131
+      }
+    },
+    {
+      "scene": "lift",
+      "condition": "clay",
+      "seed": 2027,
+      "est": {
+        "used": 119,
+        "errors_cm": 41.559,
+        "within10": 42,
+        "median_cm": 30.521
+      },
+      "guide": {
+        "used": 120,
+        "errors_cm": 23.852,
+        "within10": 65,
+        "median_cm": 8.917
+      },
+      "center": {
+        "used": 120,
+        "errors_cm": 61.363,
+        "within10": 3,
+        "median_cm": 72.131
+      }
+    },
+    {
+      "scene": "pool",
+      "condition": "soft",
+      "seed": 42,
+      "est": {
+        "used": 120,
+        "errors_cm": 8.957,
+        "within10": 95,
+        "median_cm": 7.489
+      },
+      "guide": {
+        "used": 120,
+        "errors_cm": 8.334,
+        "within10": 89,
+        "median_cm": 6.05
+      },
+      "center": {
+        "used": 120,
+        "errors_cm": 15.763,
+        "within10": 18,
+        "median_cm": 16.799
+      }
+    },
+    {
+      "scene": "lift",
+      "condition": "soft",
+      "seed": 42,
+      "est": {
+        "used": 120,
+        "errors_cm": 24.914,
+        "within10": 64,
+        "median_cm": 8.514
+      },
+      "guide": {
+        "used": 120,
+        "errors_cm": 23.852,
+        "within10": 65,
+        "median_cm": 8.917
+      },
+      "center": {
+        "used": 120,
+        "errors_cm": 61.363,
+        "within10": 3,
+        "median_cm": 72.131
+      }
+    },
+    {
+      "scene": "tide",
+      "condition": "soft",
+      "seed": 2027,
+      "est": {
+        "used": 120,
+        "errors_cm": 7.815,
+        "within10": 84,
+        "median_cm": 7.176
+      },
+      "guide": {
+        "used": 120,
+        "errors_cm": 8.741,
+        "within10": 75,
+        "median_cm": 7.902
+      },
+      "center": {
+        "used": 120,
+        "errors_cm": 13.371,
+        "within10": 33,
+        "median_cm": 11.921
+      }
+    },
+    {
+      "scene": "pool",
+      "condition": "soft",
+      "seed": 2027,
+      "est": {
+        "used": 120,
+        "errors_cm": 8.049,
+        "within10": 104,
+        "median_cm": 6.867
+      },
+      "guide": {
+        "used": 120,
+        "errors_cm": 8.334,
+        "within10": 89,
+        "median_cm": 6.05
+      },
+      "center": {
+        "used": 120,
+        "errors_cm": 15.763,
+        "within10": 18,
+        "median_cm": 16.799
+      }
+    },
+    {
+      "scene": "lift",
+      "condition": "soft",
+      "seed": 2027,
+      "est": {
+        "used": 120,
+        "errors_cm": 25.463,
+        "within10": 67,
+        "median_cm": 7.927
+      },
+      "guide": {
+        "used": 120,
+        "errors_cm": 23.852,
+        "within10": 65,
+        "median_cm": 8.917
+      },
+      "center": {
+        "used": 120,
+        "errors_cm": 61.363,
+        "within10": 3,
+        "median_cm": 72.131
+      }
+    },
+    {
+      "scene": "tide",
+      "condition": "rgb",
+      "seed": 4101,
+      "est": {
+        "used": 120,
+        "errors_cm": 8.204,
+        "within10": 81,
+        "median_cm": 7.446
+      },
+      "guide": {
+        "used": 120,
+        "errors_cm": 8.741,
+        "within10": 75,
+        "median_cm": 7.902
+      },
+      "center": {
+        "used": 120,
+        "errors_cm": 13.371,
+        "within10": 33,
+        "median_cm": 11.921
+      }
+    },
+    {
+      "scene": "tide",
+      "condition": "soft",
+      "seed": 4101,
+      "est": {
+        "used": 120,
+        "errors_cm": 8.181,
+        "within10": 79,
+        "median_cm": 7.503
+      },
+      "guide": {
+        "used": 120,
+        "errors_cm": 8.741,
+        "within10": 75,
+        "median_cm": 7.902
+      },
+      "center": {
+        "used": 120,
+        "errors_cm": 13.371,
+        "within10": 33,
+        "median_cm": 11.921
+      }
+    }
+  ]
+}

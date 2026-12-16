@@ -1,0 +1,250 @@
+{
+  "time": "2026-12-15T16:44:34.197553+00:00",
+  "complete": 24,
+  "rounds": 24,
+  "blocks": [
+    {
+      "scene": "tide",
+      "condition": "rgb",
+      "seed": 42,
+      "timing": 0.99231,
+      "spatial": 0.94805,
+      "peak_gap_frames": 0.25,
+      "ratio": 1.05415
+    },
+    {
+      "scene": "pool",
+      "condition": "rgb",
+      "seed": 42,
+      "timing": 0.99038,
+      "spatial": 0.84611,
+      "peak_gap_frames": 1.0,
+      "ratio": 0.98899
+    },
+    {
+      "scene": "lift",
+      "condition": "rgb",
+      "seed": 42,
+      "timing": 0.98394,
+      "spatial": 0.89782,
+      "peak_gap_frames": 0.25,
+      "ratio": 1.15317
+    },
+    {
+      "scene": "tide",
+      "condition": "gray",
+      "seed": 42,
+      "timing": 0.99145,
+      "spatial": 0.92427,
+      "peak_gap_frames": 0.5,
+      "ratio": 1.03731
+    },
+    {
+      "scene": "tide",
+      "condition": "soft",
+      "seed": 42,
+      "timing": 0.99256,
+      "spatial": 0.9476,
+      "peak_gap_frames": 0.25,
+      "ratio": 1.04857
+    },
+    {
+      "scene": "tide",
+      "condition": "vivid",
+      "seed": 42,
+      "timing": 0.99296,
+      "spatial": 0.94718,
+      "peak_gap_frames": 0.25,
+      "ratio": 1.04835
+    },
+    {
+      "scene": "tide",
+      "condition": "clay",
+      "seed": 42,
+      "timing": 0.99292,
+      "spatial": 0.88495,
+      "peak_gap_frames": 0.25,
+      "ratio": 1.05051
+    },
+    {
+      "scene": "pool",
+      "condition": "gray",
+      "seed": 42,
+      "timing": 0.99139,
+      "spatial": 0.81714,
+      "peak_gap_frames": 3.75,
+      "ratio": 0.98212
+    },
+    {
+      "scene": "pool",
+      "condition": "clay",
+      "seed": 42,
+      "timing": 0.98638,
+      "spatial": 0.59072,
+      "peak_gap_frames": 4.0,
+      "ratio": 0.8876
+    },
+    {
+      "scene": "lift",
+      "condition": "gray",
+      "seed": 42,
+      "timing": 0.97949,
+      "spatial": 0.84174,
+      "peak_gap_frames": 0.75,
+      "ratio": 1.12506
+    },
+    {
+      "scene": "lift",
+      "condition": "clay",
+      "seed": 42,
+      "timing": 0.97923,
+      "spatial": 0.73892,
+      "peak_gap_frames": 0.75,
+      "ratio": 1.00813
+    },
+    {
+      "scene": "tide",
+      "condition": "rgb",
+      "seed": 2027,
+      "timing": 0.99287,
+      "spatial": 0.94411,
+      "peak_gap_frames": 0.25,
+      "ratio": 1.06008
+    },
+    {
+      "scene": "tide",
+      "condition": "gray",
+      "seed": 2027,
+      "timing": 0.99152,
+      "spatial": 0.92575,
+      "peak_gap_frames": 0.25,
+      "ratio": 1.03955
+    },
+    {
+      "scene": "tide",
+      "condition": "clay",
+      "seed": 2027,
+      "timing": 0.99262,
+      "spatial": 0.89773,
+      "peak_gap_frames": 0.25,
+      "ratio": 1.051
+    },
+    {
+      "scene": "pool",
+      "condition": "rgb",
+      "seed": 2027,
+      "timing": 0.99,
+      "spatial": 0.85923,
+      "peak_gap_frames": 0.5,
+      "ratio": 1.00212
+    },
+    {
+      "scene": "pool",
+      "condition": "gray",
+      "seed": 2027,
+      "timing": 0.99137,
+      "spatial": 0.80759,
+      "peak_gap_frames": 3.75,
+      "ratio": 0.98431
+    },
+    {
+      "scene": "pool",
+      "condition": "clay",
+      "seed": 2027,
+      "timing": 0.98755,
+      "spatial": 0.60796,
+      "peak_gap_frames": 1.25,
+      "ratio": 0.8974
+    },
+    {
+      "scene": "lift",
+      "condition": "rgb",
+      "seed": 2027,
+      "timing": 0.98533,
+      "spatial": 0.90322,
+      "peak_gap_frames": 0.0,
+      "ratio": 1.13914
+    },
+    {
+      "scene": "lift",
+      "condition": "gray",
+      "seed": 2027,
+      "timing": 0.97972,
+      "spatial": 0.83738,
+      "peak_gap_frames": 0.0,
+      "ratio": 1.12595
+    },
+    {
+      "scene": "lift",
+      "condition": "clay",
+      "seed": 2027,
+      "timing": 0.97789,
+      "spatial": 0.73241,
+      "peak_gap_frames": 0.5,
+      "ratio": 1.01342
+    },
+    {
+      "scene": "pool",
+      "condition": "soft",
+      "seed": 42,
+      "timing": 0.99104,
+      "spatial": 0.82455,
+      "peak_gap_frames": 1.0,
+      "ratio": 0.9876
+    },
+    {
+      "scene": "lift",
+      "condition": "soft",
+      "seed": 42,
+      "timing": 0.98379,
+      "spatial": 0.89767,
+      "peak_gap_frames": 0.25,
+      "ratio": 1.12518
+    },
+    {
+      "scene": "tide",
+      "condition": "soft",
+      "seed": 2027,
+      "timing": 0.99277,
+      "spatial": 0.94487,
+      "peak_gap_frames": 0.25,
+      "ratio": 1.05594
+    },
+    {
+      "scene": "pool",
+      "condition": "soft",
+      "seed": 2027,
+      "timing": 0.99075,
+      "spatial": 0.84621,
+      "peak_gap_frames": 1.0,
+      "ratio": 0.99764
+    },
+    {
+      "scene": "lift",
+      "condition": "soft",
+      "seed": 2027,
+      "timing": 0.98382,
+      "spatial": 0.89627,
+      "peak_gap_frames": 0.0,
+      "ratio": 1.12962
+    },
+    {
+      "scene": "tide",
+      "condition": "rgb",
+      "seed": 4101,
+      "timing": 0.99046,
+      "spatial": 0.94279,
+      "peak_gap_frames": 0.25,
+      "ratio": 1.07838
+    },
+    {
+      "scene": "tide",
+      "condition": "soft",
+      "seed": 4101,
+      "timing": 0.99008,
+      "spatial": 0.94408,
+      "peak_gap_frames": 0.25,
+      "ratio": 1.06554
+    }
+  ]
+}

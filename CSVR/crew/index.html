@@ -1,0 +1,246 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>CSVR · Four players, one simulation</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;--accent:#d2f0bc;--line:#333a41;--muted:#abb6bc}
+body{margin:0;background:#101417;color:#f2f5f7;font:15px/1.45 -apple-system,BlinkMacSystemFont,Inter,"Segoe UI",Arial,sans-serif}
+main{width:min(1440px,94vw);margin:auto;padding:19px 0 58px}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+header,.bar,.tools,.row,.strip,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.bar,.strip{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding:0 0 14px;color:var(--muted);font-size:13px}
+header b{font-weight:700;color:white;letter-spacing:2px;margin-right:12px}
+h1{font-size:clamp(28px,3vw,48px);font-weight:580;line-height:1.1;letter-spacing:-.047em;margin:20px 0 8px}
+p{color:var(--muted);max-width:90ch;margin:6px 0}
+.bar{margin:0 0 13px}
+button,select{font:inherit;color:inherit;cursor:pointer;background:#20272b;border:1px solid transparent;border-radius:8px;padding:.48em .88em}
+button:hover{background:#323e41}button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav{gap:5px}nav button{background:none;color:#bcc6cb}
+button[aria-pressed=true]{background:var(--accent);color:#152519}
+select{max-width:100%;font-size:14px;border-color:var(--line)}
+.replay{display:grid;grid-template-columns:minmax(0,1fr) minmax(275px,23%);align-items:start;gap:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tile{position:relative;font-size:12px;background:#191e20;border:0;padding:0;overflow:hidden;display:block;aspect-ratio:960/544;border-radius:9px}
+.tile span{position:absolute;top:10px;left:10px;background:#080b10d9;color:white;display:flex;align-items:center;gap:6px;border-radius:6px;padding:4px 8px;font-weight:550}
+.tile span:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.tile:after{content:"⤢";position:absolute;right:10px;bottom:10px;opacity:0;font-size:23px;text-shadow:0 1px 5px black}.tile:hover:after,.tile:focus-visible:after{opacity:1}
+.tile video{width:100%;height:100%;display:block;object-fit:contain}
+.grid.focus{grid-template-columns:1fr}.grid.focus .tile:not(.sel){display:none}.grid.focus .tile.sel:after{content:"⤡";opacity:1}
+aside{padding:18px;border-radius:11px;background:#1a2024;min-width:0}
+h2,h3{margin:6px 0 10px;font-weight:580;line-height:1.16;letter-spacing:-.025em}h2{font-size:25px}h3{font-size:19px}
+small,.hint{font-size:12px;color:var(--muted)}.eyebrow{font-size:11px;color:var(--accent);letter-spacing:1.55px;font-weight:650}
+aside p{font-size:14px}.stream{font-variant-numeric:tabular-nums}
+#chart{width:100%;height:105px;display:block;margin:8px 0 4px}
+.data{font-size:13px;display:flex;justify-content:space-between;align-items:center;margin:7px 0}
+.data b,output{font-variant-numeric:tabular-nums;font-weight:500}.data i{font-style:normal}
+.rule{margin:13px 0;border-top:1px solid var(--line)}
+#events{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0}#events button{font-size:12px;padding:6px 9px;background:#2a3439}
+#events button:hover{background:#495760}
+.tools{padding:10px 0;gap:7px;flex-wrap:nowrap;font-size:13px}
+#go{min-width:66px;color:#172024;background:#f2f5f7}
+input{accent-color:var(--accent);flex:1;min-width:30px;cursor:pointer}#clock{min-width:91px;text-align:center}
+#omit{margin:6px 0 2px;width:100%;font-size:13px;padding:6px;background:#272f35}
+#delta{display:block;min-height:1em;color:#eac9ff;margin:5px 0 0}
+details{border-bottom:1px solid var(--line);padding:15px 0}
+summary{cursor:pointer;font-size:17px;font-weight:550}
+details p{max-width:105ch;font-size:14px;line-height:1.65}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:8px 9px 8px 0;border-bottom:1px solid var(--line);white-space:nowrap}td:first-child,th:first-child,td:nth-child(2),th:nth-child(2){text-align:left}
+@media(min-width:1100px){main{max-width:min(1440px,calc((100vh - 207px)*2.3 + 100px));min-width:1050px}}
+@media(max-width:1000px){.replay{display:block}aside{margin-top:10px}#chart{height:100px}#omit{max-width:330px}.tile span{font-size:11px;top:5px;left:5px}}
+@media(max-width:600px){.bar{gap:7px}button,select{font-size:13px;padding:6px 9px}.tile span{padding:3px 5px;font-size:10px}.grid{gap:3px}.tools{gap:4px}#go{min-width:56px}#clock{min-width:73px;font-size:11px}#f{display:none}header a:last-child{display:none}.hint{font-size:11px}}
+#six{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#six b{font-size:13px;display:block;margin-bottom:6px}
+#six video{display:block;width:100%;aspect-ratio:960/544;background:#191f22;border-radius:6px;margin-bottom:6px}
+#compare .tools{flex-wrap:wrap}
+#compare .tools input{min-width:95px}
+#run6{width:66px}#fid{min-width:2em}
+#results tbody tr:nth-child(odd){background:#161c20}
+@media(max-width:540px){#six{gap:4px}#six b{font-size:11px}#six video{margin-bottom:4px}#compare .tools input{min-width:160px}}
+</style>
+</head><body><main>
+<header><a href="../index.html"><b>CSVR</b>← Project overview</a><a href="four-player.pdf" target="_blank" rel="noopener">Four-player study · PDF ↗</a><a href="../latest.pdf#page=15">Supplementary contents ↗</a></header>
+<h1>Four players, one simulation</h1>
+<div class="bar"><nav id="scenes" aria-label="Scene"><button data-w="pool">Pool catch</button><button data-w="tide">Harbor lift</button><button data-w="lift">High toss</button></nav>
+<nav id="variant" aria-label="Video type"><button data-m="student">CSVR video</button><button data-m="guide">Coarse RGB</button></nav></div>
+<div class="replay"><section>
+<div class="grid" id="grid"></div>
+<div class="tools">
+<button id="go">Pause</button><button id="reset" aria-label="Replay from the start">↺</button><input type="range" id="seek" aria-label="Frame" min="0" max="120" step="1" value="0">
+<output id="clock">0.00 / 5.00 s</output><select id="speed" aria-label="Playback speed"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option></select></div>
+<div class="strip hint"><span id="note" role="status">Loading the four views…</span><span id="f">121 frames · 24 fps</span></div></section>
+<aside><div class="eyebrow">FOUR CORNER GRIPS</div><h2 id="title"></h2><p id="lead"></p><div id="events"></div>
+<div class="rule"></div><div class="eyebrow">SIMULATED HEIGHTS</div>
+<svg viewBox="0 0 280 101" id="chart" preserveAspectRatio="none" role="img" aria-label="Ball and center of cloth height over time"><path id="zero" stroke="#596469" stroke-dasharray="3 4"/><path id="sheet" fill="none" stroke="#6ed5fb" stroke-width="2"/><path id="ball" fill="none" stroke="#fbc15f" stroke-width="2"/><path id="ghost" fill="none" stroke="#e2adff" stroke-width="1.9" stroke-dasharray="4 3"/><path id="now" stroke="#fff" opacity=".76"/></svg>
+<div class="data"><i style="color:#fbc15f">Ball center</i><b id="z"></b></div>
+<div class="data"><i style="color:#6ed5fb">Cloth center</i><b id="s"></b></div>
+<div class="data"><i>Wave height range</i><b id="wave"></b></div>
+<div class="data"><i>Axial compression</i><b id="q"></b></div>
+<div class="rule"></div>
+<label for="omit" class="eyebrow">WHAT IF ONE PLAYER HOLDS STILL?</label>
+<select id="omit"><option value="-1">All four players act</option><option value="0">A · Amber holds still</option><option value="1">B · Cobalt holds still</option><option value="2">C · Violet holds still</option><option value="3">D · Jade holds still</option></select>
+<small id="delta"></small>
+<small>The dashed trace shows a separate simulation. The videos keep the original actions.</small>
+</aside></div>
+<details><summary>How to read the replay</summary>
+<p>Each player controls one corner of the same sheet. All four cameras sample a single state at 24 Hz. Select a camera to enlarge it, choose a moment to pause all views, or switch to the shaded RGB guide at the same frame. Arrow keys step by one frame. The on-screen heights come from the simulator.</p>
+<p>The solver advances at 240 Hz. Position constraints link a 33 × 33 cloth grid. The ball has one compressible axis with compensating lateral expansion. A damped wave equation updates a 113 × 113 water surface under the cloth and ball. The chart shows heights above still water, the instantaneous crest-to-trough range and vertical compression relative to the rest diameter. Each counterfactual holds one corner at its starting position while replaying the other three commands.</p>
+<p>These are scripted replays with separate offline student renders. The same simulation drives every camera. Each view uses its own path-traced Blender image as the appearance reference. Fast head rotations can blur the other players, and clothing and background details vary between views. This replay does not measure live four-client latency.</p></details>
+<details id="compare"><summary>Same camera, three guides · Play matched outputs</summary>
+<p><a href="four-player.pdf" style="color:var(--accent)">Read the one-page study ↗</a> &nbsp; The first image, action sequence, camera, prompt and seed are fixed across each row of comparisons. In the pool, watch the other players’ suits as the camera tilts down. The harbor opens with a clearer view of the whole team.</p>
+<div class="tools"><select id="sc" aria-label="Matched scene"><option value="pool">Pool catch</option><option value="tide">Harbor lift</option><option value="lift">High toss</option></select>
+<select id="who" aria-label="Matched player"><option value="0">A · Amber</option><option value="1">B · Cobalt</option><option value="2">C · Violet</option><option value="3">D · Jade</option></select>
+<button id="run6">Play</button><input type="range" id="sync" min="0" max="120" value="45" aria-label="Comparison frame"><output id="fid">46</output></div>
+<div id="six"></div>
+<p class="hint">The upper frame in each pair is the guide. The lower frame is the corresponding CSVR video. All six videos use the same frame index. Seed 42.</p></details>
+<details id="results"><summary>Guide comparison · <span id="progress">Study snapshot</span></summary>
+<p>The three original RGB replays are included alongside the subsequent experimental blocks. Each row requires all four cameras. Within each comparison, the scene, camera, first image, text and sampling seed stay fixed. Gray removes chroma from the RGB guide. Clay assigns the same neutral material to every surface while preserving light, shadow and motion. Soft and vivid scale chroma to 55% and 130%. The two chroma settings are screened on the harbor lift with seed 42 before one is evaluated elsewhere.</p>
+<div style="overflow:auto"><table><thead><tr><th>Scenario</th><th>Guide</th><th>Seed</th><th>Suit hue ↑</th><th>Motion timing ↑</th><th>Local motion ↑</th><th>Peak gap (frames) ↓</th><th>Ball error (cm) ↓</th><th>Guide error (cm) ↓</th><th>Center error (cm) ↓</th></tr></thead><tbody id="stats"></tbody></table></div>
+<p><b>Suit hue.</b> The simulator marks visible parts of the other three players’ colored suits. We use regions covering at least 128 pixels at 480 × 272. A region counts as correct when the expected hue wins a unique plurality and covers at least 35% of the region. Pixels must be saturated, bright enough and within 34 degrees of the nearest material hue. The percentage pools all eligible player, camera and frame combinations after the initial frame. This measures color at a projected location. It cannot establish player identity.</p>
+<p><b>Ball position.</b> A fixed color detector searches the central 320 × 320 pixels of each calibrated view. The point closest to the four viewing rays estimates the ball center. We compare that estimate to the simulation on 120 frames after the reference image. Error is capped at 100 cm, with the same penalty for a missed detection. Guide error uses the identical detector on the original RGB guide. Center error always uses the image center. The guide itself has substantial error on the high toss, where the ball becomes small and the cameras look up together.</p>
+<p><b>Motion.</b> We compare absolute grayscale differences between adjacent frames after the first frame, using the original coarse RGB video as a common motion reference. Timing is the correlation between the two frame-wide change curves. Local motion correlates changes on a grid of 12 × 8 cells after subtracting each frame’s average change. Peak gap is the absolute difference in peak frame index. Values average four viewpoints of the same event. Camera motion contributes to both metrics, and matching the RGB reference can favor the RGB condition. These diagnostics do not establish realism or physical accuracy.</p></details>
+</main><script src="trace.js"></script><script>
+
+const $=id=>document.getElementById(id),all=s=>Array.from(document.querySelectorAll(s));
+const actors=['Amber','Cobalt','Violet','Jade'],colors=['#ff9831','#5796ff','#cb80ff','#28cf98'];
+const meta={
+ pool:['Catch and recover','The ball drops onto the orange sling. Watch the fabric dip into the pool before the players lift it again.',[[6,'Release'],[36,'Lowest point'],[84,'Recovery']]],
+ tide:['Raise the buoy','The players lift the blue sling until the buoy clears the water. Lowering the corners sends a ripple across the harbor.',[[4,'Float'],[40,'Peak lift'],[90,'Return']]],
+ lift:['Follow the flight','A sharper pull launches the buoy above the team. All four cameras turn upward and follow it back down.',[[24,'Pull'],[51,'Apex'],[80,'Landing']]]
+};
+let world='pool',mode='student',focus=-1,epoch=0,frame=0,going=true,ready=false,last=0,lim,base;
+const streams=actors.map((a,i)=>{
+ const tile=document.createElement('button');tile.className='tile';tile.style.setProperty('--c',colors[i]);tile.setAttribute('aria-label','Enlarge '+a);
+ tile.innerHTML='<video muted playsinline preload="auto" disablepictureinpicture></video><span>'+String.fromCharCode(65+i)+' · '+a+'</span>';
+ $('grid').append(tile);tile.onclick=()=>zoom(i);const v=tile.firstChild;v.muted=true;v.defaultMuted=true;return v;
+});
+function zoom(i){
+ focus=focus===i?-1:i;$('grid').classList.toggle('focus',focus>=0);
+ all('.tile').forEach((o,k)=>{o.classList.toggle('sel',k===focus);o.setAttribute('aria-label',(k===focus?'Restore grid from ':'Enlarge ')+actors[k])});
+ help()
+}
+function help(){if(ready)$('note').textContent=focus<0?'Select a view to enlarge it. Use ← and → to step through frames.':'Select this view again or press Esc to restore all cameras.'}
+function graph(){
+ let d=trace[world],j=+$('omit').value,sets=[...d.ball,...d.cloth,...(j<0?[]:d.omitted[j])];
+ base=Math.min(-.15,...sets);lim=Math.max(...sets);const y=v=>96-(v-base)*90/(lim-base);
+ const path=xs=>xs.map((x,i)=>(i?'L':'M')+(i*2.3+2)+' '+y(x)).join(' ');
+ $('zero').setAttribute('d','M2 '+y(0)+'H278');$('ball').setAttribute('d',path(d.ball));$('sheet').setAttribute('d',path(d.cloth));$('ghost').setAttribute('d',j<0?'':path(d.omitted[j]));
+}
+function read(n){
+ frame=Math.max(0,Math.min(120,n));$('seek').value=frame;const d=trace[world],j=+$('omit').value;
+ $('now').setAttribute('d','M'+(2+2.3*frame)+' 2V99');
+ $('z').textContent=d.ball[frame].toFixed(2)+' m';$('s').textContent=d.cloth[frame].toFixed(2)+' m';$('q').textContent=Math.max(0,d.strain[frame]*100).toFixed(1)+'%';
+ $('wave').textContent=(d.wave[frame]*100).toFixed(1)+' cm';
+ $('delta').textContent=j<0?'':('Ball position difference · '+d.dist[j][frame].toFixed(2)+' m');
+ $('clock').textContent=(frame/24).toFixed(2)+' / 5.00 s';$('f').textContent='Frame '+(frame+1)+' of 121 · 24 fps';
+}
+function halt(){streams.forEach(v=>v.pause())}
+function seek(n){read(n);if(ready)for(const v of streams)v.currentTime=(frame+.05)/24}
+async function play(on){
+ if(on&&run6)freeze6();
+ going=on;$('go').textContent=on?'Pause':'Play';
+ if(!on){halt();return}
+ if(!ready)return;
+ if(streams[0].ended)seek(0);
+ let token=epoch;
+ try{await Promise.all(streams.map(v=>v.play()))}
+ catch(e){if(token===epoch&&going){halt();going=false;$('go').textContent='Play';$('note').textContent='Select Play to start all four videos.'}}
+}
+async function load(w,m){
+ const token=++epoch;ready=false;halt();if(w!==world){frame=0;$('omit').value=-1}world=w;mode=m;
+ $('note').textContent='Loading the four views…';
+ all('[data-w]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.w===w));
+ all('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===m));
+ $('title').textContent=meta[w][0];$('lead').textContent=meta[w][1];$('events').replaceChildren();
+ for(const [n,label] of meta[w][2]){
+  const e=document.createElement('button');e.textContent=label;e.onclick=()=>{play(false);seek(n)};$('events').append(e)
+ }
+ graph();read(frame);
+ try{
+  await Promise.all(streams.map((v,i)=>new Promise((resolve,reject)=>{
+   v.onloadeddata=resolve;v.onerror=reject;v.loop=false;v.src='media/'+w+i+'/'+m+'.mp4';v.load()
+  })));
+  if(token!==epoch)return;ready=true;seek(frame);help();
+  streams.forEach(v=>v.playbackRate=+$('speed').value);
+  if(going)play(true)
+ }catch(e){if(token===epoch)$('note').textContent='A video could not be loaded. Please reload this page.'}
+}
+function tick(t){
+ if(ready&&going){
+  const v=streams[0];if(v.ended){halt();seek(0);play(true)}
+  else{
+   const n=Math.floor(v.currentTime*24);if(n!==frame)read(n);
+   if(t-last>180&&!v.seeking){
+    last=t;for(const p of streams.slice(1)){
+     if(!p.seeking&&Math.abs(v.currentTime-p.currentTime)>.048)p.currentTime=v.currentTime;
+     if(p.paused&&!p.ended&&!v.paused)p.play().catch(()=>{});
+    }
+   }
+  }
+ }
+ requestAnimationFrame(tick)
+}
+$('go').onclick=()=>play(!going);$('reset').onclick=()=>{seek(0);play(true)};
+$('seek').oninput=e=>{play(false);seek(+e.target.value)};
+$('speed').onchange=e=>streams.forEach(x=>x.playbackRate=+e.target.value);
+$('omit').onchange=()=>{graph();read(frame)};
+all('[data-w]').forEach(b=>b.onclick=()=>{if(b.dataset.w!==world)load(b.dataset.w,mode)});
+all('[data-m]').forEach(b=>b.onclick=()=>{if(b.dataset.m!==mode)load(world,b.dataset.m)});
+document.onkeydown=e=>{
+ if(e.key==='Escape'&&focus>=0)zoom(focus);
+ if(!e.target.matches('input,select')&&['ArrowLeft','ArrowRight'].includes(e.key)){
+  e.preventDefault();play(false);seek(frame+(e.key==='ArrowRight'?1:-1))
+ }
+};
+const pairBox=$('compare'),grid6=$('six');let pair=[],run6=false,seq=0,ok6=false;
+function freeze6(){run6=false;$('run6').textContent='Play';pair.forEach(v=>v.pause())}
+function locate(k){
+ $('sync').value=k;$('fid').textContent=String(+k+1);
+ if(ok6)pair.forEach(v=>v.currentTime=(+k+.05)/24)
+}
+async function set6(){
+ const tick=++seq;freeze6();ok6=false;grid6.replaceChildren();pair=[];play(false);
+ for(const [pre,label]of [['','Coarse RGB'],['gray-','Grayscale'],['clay-','Clay']]){
+  const pane=document.createElement('div');pane.innerHTML='<b>'+label+'</b>';grid6.append(pane);
+  for(const who of ['guide','student']){
+   let v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src='media/'+$('sc').value+$('who').value+'/'+pre+who+'.mp4';pane.append(v);pair.push(v);
+  }
+ }
+ try{await Promise.all(pair.map(v=>new Promise((resolve,reject)=>{v.onloadeddata=resolve;v.onerror=reject;v.load()})));
+ if(tick===seq){ok6=true;locate($('sync').value)}}catch{if(tick===seq)$('fid').textContent='Unavailable'}
+}
+pairBox.ontoggle=()=>{if(pairBox.open){if(!pair.length)set6();else play(false)}else freeze6()};
+$('sc').onchange=$('who').onchange=set6;$('sync').oninput=e=>{freeze6();locate(e.target.value)};
+$('run6').onclick=async()=>{
+ if(!ok6)return;
+ if(run6){freeze6();locate($('sync').value);return}
+ play(false);if($('sync').value>=119)locate(0);run6=true;$('run6').textContent='Pause';
+ try{await Promise.all(pair.map(v=>v.play()))}catch{freeze6()}
+};
+function step6(){
+ if(run6&&ok6){
+  const lead=pair[0],k=Math.min(120,Math.floor(lead.currentTime*24));$('sync').value=k;$('fid').textContent=k+1;
+  if(lead.ended){freeze6();locate(0)}
+  else if(!lead.seeking)for(const v of pair.slice(1))if(!v.seeking&&Math.abs(lead.currentTime-v.currentTime)>.052)v.currentTime=lead.currentTime
+ }
+ requestAnimationFrame(step6)
+}
+requestAnimationFrame(step6);
+for(const id of ['compare','results'])if(location.hash==='#'+id){$(id).open=true;setTimeout(()=>$(id).scrollIntoView(),350)}
+const snapshot={"study":{"time":"2026-12-15T16:44:34.197553+00:00","complete":24,"rounds":24,"blocks":[{"scene":"tide","condition":"rgb","seed":42,"timing":0.99231,"spatial":0.94805,"peak_gap_frames":0.25,"ratio":1.05415},{"scene":"pool","condition":"rgb","seed":42,"timing":0.99038,"spatial":0.84611,"peak_gap_frames":1.0,"ratio":0.98899},{"scene":"lift","condition":"rgb","seed":42,"timing":0.98394,"spatial":0.89782,"peak_gap_frames":0.25,"ratio":1.15317},{"scene":"tide","condition":"gray","seed":42,"timing":0.99145,"spatial":0.92427,"peak_gap_frames":0.5,"ratio":1.03731},{"scene":"tide","condition":"soft","seed":42,"timing":0.99256,"spatial":0.9476,"peak_gap_frames":0.25,"ratio":1.04857},{"scene":"tide","condition":"vivid","seed":42,"timing":0.99296,"spatial":0.94718,"peak_gap_frames":0.25,"ratio":1.04835},{"scene":"tide","condition":"clay","seed":42,"timing":0.99292,"spatial":0.88495,"peak_gap_frames":0.25,"ratio":1.05051},{"scene":"pool","condition":"gray","seed":42,"timing":0.99139,"spatial":0.81714,"peak_gap_frames":3.75,"ratio":0.98212},{"scene":"pool","condition":"clay","seed":42,"timing":0.98638,"spatial":0.59072,"peak_gap_frames":4.0,"ratio":0.8876},{"scene":"lift","condition":"gray","seed":42,"timing":0.97949,"spatial":0.84174,"peak_gap_frames":0.75,"ratio":1.12506},{"scene":"lift","condition":"clay","seed":42,"timing":0.97923,"spatial":0.73892,"peak_gap_frames":0.75,"ratio":1.00813},{"scene":"tide","condition":"rgb","seed":2027,"timing":0.99287,"spatial":0.94411,"peak_gap_frames":0.25,"ratio":1.06008},{"scene":"tide","condition":"gray","seed":2027,"timing":0.99152,"spatial":0.92575,"peak_gap_frames":0.25,"ratio":1.03955},{"scene":"tide","condition":"clay","seed":2027,"timing":0.99262,"spatial":0.89773,"peak_gap_frames":0.25,"ratio":1.051},{"scene":"pool","condition":"rgb","seed":2027,"timing":0.99,"spatial":0.85923,"peak_gap_frames":0.5,"ratio":1.00212},{"scene":"pool","condition":"gray","seed":2027,"timing":0.99137,"spatial":0.80759,"peak_gap_frames":3.75,"ratio":0.98431},{"scene":"pool","condition":"clay","seed":2027,"timing":0.98755,"spatial":0.60796,"peak_gap_frames":1.25,"ratio":0.8974},{"scene":"lift","condition":"rgb","seed":2027,"timing":0.98533,"spatial":0.90322,"peak_gap_frames":0.0,"ratio":1.13914},{"scene":"lift","condition":"gray","seed":2027,"timing":0.97972,"spatial":0.83738,"peak_gap_frames":0.0,"ratio":1.12595},{"scene":"lift","condition":"clay","seed":2027,"timing":0.97789,"spatial":0.73241,"peak_gap_frames":0.5,"ratio":1.01342},{"scene":"pool","condition":"soft","seed":42,"timing":0.99104,"spatial":0.82455,"peak_gap_frames":1.0,"ratio":0.9876},{"scene":"lift","condition":"soft","seed":42,"timing":0.98379,"spatial":0.89767,"peak_gap_frames":0.25,"ratio":1.12518},{"scene":"tide","condition":"soft","seed":2027,"timing":0.99277,"spatial":0.94487,"peak_gap_frames":0.25,"ratio":1.05594},{"scene":"pool","condition":"soft","seed":2027,"timing":0.99075,"spatial":0.84621,"peak_gap_frames":1.0,"ratio":0.99764},{"scene":"lift","condition":"soft","seed":2027,"timing":0.98382,"spatial":0.89627,"peak_gap_frames":0.0,"ratio":1.12962},{"scene":"tide","condition":"rgb","seed":4101,"timing":0.99046,"spatial":0.94279,"peak_gap_frames":0.25,"ratio":1.07838},{"scene":"tide","condition":"soft","seed":4101,"timing":0.99008,"spatial":0.94408,"peak_gap_frames":0.25,"ratio":1.06554}]},"centers":{"time":"2026-12-15T16:44:58.449427+00:00","blocks":[{"scene":"tide","condition":"rgb","seed":42,"est":{"used":120,"errors_cm":8.386,"within10":82,"median_cm":7.393},"guide":{"used":120,"errors_cm":8.741,"within10":75,"median_cm":7.902},"center":{"used":120,"errors_cm":13.371,"within10":33,"median_cm":11.921}},{"scene":"pool","condition":"rgb","seed":42,"est":{"used":120,"errors_cm":10.639,"within10":84,"median_cm":6.367},"guide":{"used":120,"errors_cm":8.334,"within10":89,"median_cm":6.05},"center":{"used":120,"errors_cm":15.763,"within10":18,"median_cm":16.799}},{"scene":"lift","condition":"rgb","seed":42,"est":{"used":120,"errors_cm":45.859,"within10":24,"median_cm":34.501},"guide":{"used":120,"errors_cm":23.852,"within10":65,"median_cm":8.917},"center":{"used":120,"errors_cm":61.363,"within10":3,"median_cm":72.131}},{"scene":"tide","condition":"gray","seed":42,"est":{"used":120,"errors_cm":6.728,"within10":95,"median_cm":6.711},"guide":{"used":120,"errors_cm":8.741,"within10":75,"median_cm":7.902},"center":{"used":120,"errors_cm":13.371,"within10":33,"median_cm":11.921}},{"scene":"tide","condition":"soft","seed":42,"est":{"used":120,"errors_cm":8.111,"within10":82,"median_cm":7.385},"guide":{"used":120,"errors_cm":8.741,"within10":75,"median_cm":7.902},"center":{"used":120,"errors_cm":13.371,"within10":33,"median_cm":11.921}},{"scene":"tide","condition":"vivid","seed":42,"est":{"used":120,"errors_cm":7.945,"within10":87,"median_cm":7.373},"guide":{"used":120,"errors_cm":8.741,"within10":75,"median_cm":7.902},"center":{"used":120,"errors_cm":13.371,"within10":33,"median_cm":11.921}},{"scene":"tide","condition":"clay","seed":42,"est":{"used":120,"errors_cm":8.67,"within10":78,"median_cm":8.751},"guide":{"used":120,"errors_cm":8.741,"within10":75,"median_cm":7.902},"center":{"used":120,"errors_cm":13.371,"within10":33,"median_cm":11.921}},{"scene":"pool","condition":"gray","seed":42,"est":{"used":120,"errors_cm":9.39,"within10":90,"median_cm":7.801},"guide":{"used":120,"errors_cm":8.334,"within10":89,"median_cm":6.05},"center":{"used":120,"errors_cm":15.763,"within10":18,"median_cm":16.799}},{"scene":"pool","condition":"clay","seed":42,"est":{"used":120,"errors_cm":11.204,"within10":76,"median_cm":8.607},"guide":{"used":120,"errors_cm":8.334,"within10":89,"median_cm":6.05},"center":{"used":120,"errors_cm":15.763,"within10":18,"median_cm":16.799}},{"scene":"lift","condition":"gray","seed":42,"est":{"used":119,"errors_cm":40.824,"within10":34,"median_cm":32.517},"guide":{"used":120,"errors_cm":23.852,"within10":65,"median_cm":8.917},"center":{"used":120,"errors_cm":61.363,"within10":3,"median_cm":72.131}},{"scene":"lift","condition":"clay","seed":42,"est":{"used":118,"errors_cm":33.42,"within10":49,"median_cm":19.147},"guide":{"used":120,"errors_cm":23.852,"within10":65,"median_cm":8.917},"center":{"used":120,"errors_cm":61.363,"within10":3,"median_cm":72.131}},{"scene":"tide","condition":"rgb","seed":2027,"est":{"used":120,"errors_cm":8.501,"within10":80,"median_cm":7.327},"guide":{"used":120,"errors_cm":8.741,"within10":75,"median_cm":7.902},"center":{"used":120,"errors_cm":13.371,"within10":33,"median_cm":11.921}},{"scene":"tide","condition":"gray","seed":2027,"est":{"used":120,"errors_cm":6.571,"within10":95,"median_cm":5.815},"guide":{"used":120,"errors_cm":8.741,"within10":75,"median_cm":7.902},"center":{"used":120,"errors_cm":13.371,"within10":33,"median_cm":11.921}},{"scene":"tide","condition":"clay","seed":2027,"est":{"used":120,"errors_cm":7.757,"within10":100,"median_cm":7.577},"guide":{"used":120,"errors_cm":8.741,"within10":75,"median_cm":7.902},"center":{"used":120,"errors_cm":13.371,"within10":33,"median_cm":11.921}},{"scene":"pool","condition":"rgb","seed":2027,"est":{"used":120,"errors_cm":9.434,"within10":95,"median_cm":6.246},"guide":{"used":120,"errors_cm":8.334,"within10":89,"median_cm":6.05},"center":{"used":120,"errors_cm":15.763,"within10":18,"median_cm":16.799}},{"scene":"pool","condition":"gray","seed":2027,"est":{"used":120,"errors_cm":7.313,"within10":98,"median_cm":5.278},"guide":{"used":120,"errors_cm":8.334,"within10":89,"median_cm":6.05},"center":{"used":120,"errors_cm":15.763,"within10":18,"median_cm":16.799}},{"scene":"pool","condition":"clay","seed":2027,"est":{"used":119,"errors_cm":10.799,"within10":83,"median_cm":8.3},"guide":{"used":120,"errors_cm":8.334,"within10":89,"median_cm":6.05},"center":{"used":120,"errors_cm":15.763,"within10":18,"median_cm":16.799}},{"scene":"lift","condition":"rgb","seed":2027,"est":{"used":120,"errors_cm":38.479,"within10":48,"median_cm":19.802},"guide":{"used":120,"errors_cm":23.852,"within10":65,"median_cm":8.917},"center":{"used":120,"errors_cm":61.363,"within10":3,"median_cm":72.131}},{"scene":"lift","condition":"gray","seed":2027,"est":{"used":120,"errors_cm":34.641,"within10":43,"median_cm":23.722},"guide":{"used":120,"errors_cm":23.852,"within10":65,"median_cm":8.917},"center":{"used":120,"errors_cm":61.363,"within10":3,"median_cm":72.131}},{"scene":"lift","condition":"clay","seed":2027,"est":{"used":119,"errors_cm":41.559,"within10":42,"median_cm":30.521},"guide":{"used":120,"errors_cm":23.852,"within10":65,"median_cm":8.917},"center":{"used":120,"errors_cm":61.363,"within10":3,"median_cm":72.131}},{"scene":"pool","condition":"soft","seed":42,"est":{"used":120,"errors_cm":8.957,"within10":95,"median_cm":7.489},"guide":{"used":120,"errors_cm":8.334,"within10":89,"median_cm":6.05},"center":{"used":120,"errors_cm":15.763,"within10":18,"median_cm":16.799}},{"scene":"lift","condition":"soft","seed":42,"est":{"used":120,"errors_cm":24.914,"within10":64,"median_cm":8.514},"guide":{"used":120,"errors_cm":23.852,"within10":65,"median_cm":8.917},"center":{"used":120,"errors_cm":61.363,"within10":3,"median_cm":72.131}},{"scene":"tide","condition":"soft","seed":2027,"est":{"used":120,"errors_cm":7.815,"within10":84,"median_cm":7.176},"guide":{"used":120,"errors_cm":8.741,"within10":75,"median_cm":7.902},"center":{"used":120,"errors_cm":13.371,"within10":33,"median_cm":11.921}},{"scene":"pool","condition":"soft","seed":2027,"est":{"used":120,"errors_cm":8.049,"within10":104,"median_cm":6.867},"guide":{"used":120,"errors_cm":8.334,"within10":89,"median_cm":6.05},"center":{"used":120,"errors_cm":15.763,"within10":18,"median_cm":16.799}},{"scene":"lift","condition":"soft","seed":2027,"est":{"used":120,"errors_cm":25.463,"within10":67,"median_cm":7.927},"guide":{"used":120,"errors_cm":23.852,"within10":65,"median_cm":8.917},"center":{"used":120,"errors_cm":61.363,"within10":3,"median_cm":72.131}},{"scene":"tide","condition":"rgb","seed":4101,"est":{"used":120,"errors_cm":8.204,"within10":81,"median_cm":7.446},"guide":{"used":120,"errors_cm":8.741,"within10":75,"median_cm":7.902},"center":{"used":120,"errors_cm":13.371,"within10":33,"median_cm":11.921}},{"scene":"tide","condition":"soft","seed":4101,"est":{"used":120,"errors_cm":8.181,"within10":79,"median_cm":7.503},"guide":{"used":120,"errors_cm":8.741,"within10":75,"median_cm":7.902},"center":{"used":120,"errors_cm":13.371,"within10":33,"median_cm":11.921}}]},"costumes":{"time":"2026-12-15T16:44:59.605984+00:00","blocks":[{"scene":"tide","condition":"rgb","seed":42,"guide":{"n":1240,"correct":1162,"accuracy":93.71,"all_frames":42,"joint_n":120,"misses":0},"est":{"n":1240,"correct":1187,"accuracy":95.726,"all_frames":79,"joint_n":120,"misses":1}},{"scene":"pool","condition":"rgb","seed":42,"guide":{"n":1338,"correct":1338,"accuracy":100.0,"all_frames":120,"joint_n":120,"misses":0},"est":{"n":1338,"correct":1334,"accuracy":99.701,"all_frames":117,"joint_n":120,"misses":2}},{"scene":"lift","condition":"rgb","seed":42,"guide":{"n":966,"correct":887,"accuracy":91.822,"all_frames":4,"joint_n":83,"misses":79},"est":{"n":966,"correct":860,"accuracy":89.027,"all_frames":12,"joint_n":83,"misses":98}},{"scene":"tide","condition":"gray","seed":42,"guide":{"n":1240,"correct":1162,"accuracy":93.71,"all_frames":42,"joint_n":120,"misses":0},"est":{"n":1240,"correct":1227,"accuracy":98.952,"all_frames":109,"joint_n":120,"misses":5}},{"scene":"tide","condition":"soft","seed":42,"guide":{"n":1240,"correct":1162,"accuracy":93.71,"all_frames":42,"joint_n":120,"misses":0},"est":{"n":1240,"correct":1202,"accuracy":96.935,"all_frames":93,"joint_n":120,"misses":2}},{"scene":"tide","condition":"vivid","seed":42,"guide":{"n":1240,"correct":1162,"accuracy":93.71,"all_frames":42,"joint_n":120,"misses":0},"est":{"n":1240,"correct":1169,"accuracy":94.274,"all_frames":62,"joint_n":120,"misses":1}},{"scene":"tide","condition":"clay","seed":42,"guide":{"n":1240,"correct":1162,"accuracy":93.71,"all_frames":42,"joint_n":120,"misses":0},"est":{"n":1240,"correct":1217,"accuracy":98.145,"all_frames":105,"joint_n":120,"misses":2}},{"scene":"pool","condition":"gray","seed":42,"guide":{"n":1338,"correct":1338,"accuracy":100.0,"all_frames":120,"joint_n":120,"misses":0},"est":{"n":1338,"correct":447,"accuracy":33.408,"all_frames":9,"joint_n":120,"misses":331}},{"scene":"pool","condition":"clay","seed":42,"guide":{"n":1338,"correct":1338,"accuracy":100.0,"all_frames":120,"joint_n":120,"misses":0},"est":{"n":1338,"correct":580,"accuracy":43.348,"all_frames":9,"joint_n":120,"misses":51}},{"scene":"lift","condition":"gray","seed":42,"guide":{"n":966,"correct":887,"accuracy":91.822,"all_frames":4,"joint_n":83,"misses":79},"est":{"n":966,"correct":759,"accuracy":78.571,"all_frames":0,"joint_n":83,"misses":73}},{"scene":"lift","condition":"clay","seed":42,"guide":{"n":966,"correct":887,"accuracy":91.822,"all_frames":4,"joint_n":83,"misses":79},"est":{"n":966,"correct":626,"accuracy":64.803,"all_frames":0,"joint_n":83,"misses":68}},{"scene":"tide","condition":"rgb","seed":2027,"guide":{"n":1240,"correct":1162,"accuracy":93.71,"all_frames":42,"joint_n":120,"misses":0},"est":{"n":1240,"correct":1195,"accuracy":96.371,"all_frames":84,"joint_n":120,"misses":1}},{"scene":"tide","condition":"gray","seed":2027,"guide":{"n":1240,"correct":1162,"accuracy":93.71,"all_frames":42,"joint_n":120,"misses":0},"est":{"n":1240,"correct":1228,"accuracy":99.032,"all_frames":110,"joint_n":120,"misses":4}},{"scene":"tide","condition":"clay","seed":2027,"guide":{"n":1240,"correct":1162,"accuracy":93.71,"all_frames":42,"joint_n":120,"misses":0},"est":{"n":1240,"correct":1221,"accuracy":98.468,"all_frames":105,"joint_n":120,"misses":3}},{"scene":"pool","condition":"rgb","seed":2027,"guide":{"n":1338,"correct":1338,"accuracy":100.0,"all_frames":120,"joint_n":120,"misses":0},"est":{"n":1338,"correct":1334,"accuracy":99.701,"all_frames":117,"joint_n":120,"misses":3}},{"scene":"pool","condition":"gray","seed":2027,"guide":{"n":1338,"correct":1338,"accuracy":100.0,"all_frames":120,"joint_n":120,"misses":0},"est":{"n":1338,"correct":412,"accuracy":30.792,"all_frames":9,"joint_n":120,"misses":580}},{"scene":"pool","condition":"clay","seed":2027,"guide":{"n":1338,"correct":1338,"accuracy":100.0,"all_frames":120,"joint_n":120,"misses":0},"est":{"n":1338,"correct":483,"accuracy":36.099,"all_frames":9,"joint_n":120,"misses":239}},{"scene":"lift","condition":"rgb","seed":2027,"guide":{"n":966,"correct":887,"accuracy":91.822,"all_frames":4,"joint_n":83,"misses":79},"est":{"n":966,"correct":854,"accuracy":88.406,"all_frames":7,"joint_n":83,"misses":105}},{"scene":"lift","condition":"gray","seed":2027,"guide":{"n":966,"correct":887,"accuracy":91.822,"all_frames":4,"joint_n":83,"misses":79},"est":{"n":966,"correct":675,"accuracy":69.876,"all_frames":0,"joint_n":83,"misses":117}},{"scene":"lift","condition":"clay","seed":2027,"guide":{"n":966,"correct":887,"accuracy":91.822,"all_frames":4,"joint_n":83,"misses":79},"est":{"n":966,"correct":565,"accuracy":58.489,"all_frames":0,"joint_n":83,"misses":134}},{"scene":"pool","condition":"soft","seed":42,"guide":{"n":1338,"correct":1338,"accuracy":100.0,"all_frames":120,"joint_n":120,"misses":0},"est":{"n":1338,"correct":1328,"accuracy":99.253,"all_frames":112,"joint_n":120,"misses":9}},{"scene":"lift","condition":"soft","seed":42,"guide":{"n":966,"correct":887,"accuracy":91.822,"all_frames":4,"joint_n":83,"misses":79},"est":{"n":966,"correct":862,"accuracy":89.234,"all_frames":18,"joint_n":83,"misses":93}},{"scene":"tide","condition":"soft","seed":2027,"guide":{"n":1240,"correct":1162,"accuracy":93.71,"all_frames":42,"joint_n":120,"misses":0},"est":{"n":1240,"correct":1201,"accuracy":96.855,"all_frames":89,"joint_n":120,"misses":2}},{"scene":"pool","condition":"soft","seed":2027,"guide":{"n":1338,"correct":1338,"accuracy":100.0,"all_frames":120,"joint_n":120,"misses":0},"est":{"n":1338,"correct":1226,"accuracy":91.629,"all_frames":21,"joint_n":120,"misses":101}},{"scene":"lift","condition":"soft","seed":2027,"guide":{"n":966,"correct":887,"accuracy":91.822,"all_frames":4,"joint_n":83,"misses":79},"est":{"n":966,"correct":866,"accuracy":89.648,"all_frames":19,"joint_n":83,"misses":93}},{"scene":"tide","condition":"rgb","seed":4101,"guide":{"n":1240,"correct":1162,"accuracy":93.71,"all_frames":42,"joint_n":120,"misses":0},"est":{"n":1240,"correct":1190,"accuracy":95.968,"all_frames":81,"joint_n":120,"misses":1}},{"scene":"tide","condition":"soft","seed":4101,"guide":{"n":1240,"correct":1162,"accuracy":93.71,"all_frames":42,"joint_n":120,"misses":0},"est":{"n":1240,"correct":1194,"accuracy":96.29,"all_frames":85,"joint_n":120,"misses":1}}]}};
+async function study(){
+ try{const d=snapshot.study;$('progress').textContent=d.blocks.length+' four-camera sets · '+d.time.slice(0,10);
+ const get=async path=>{try{return snapshot[path].blocks}catch{return []}};
+ const [suits,points]=await Promise.all([get('costumes'),get('centers')]);
+ const rank=['rgb','gray','clay','soft','vivid'];
+ d.blocks.sort((a,b)=>a.seed-b.seed||a.scene.localeCompare(b.scene)||rank.indexOf(a.condition)-rank.indexOf(b.condition));
+ $('stats').replaceChildren();for(const x of d.blocks){
+ const match=y=>x.scene===y.scene&&x.condition===y.condition&&x.seed===y.seed;
+ const suits0=suits.find(match),tri=points.find(match);
+  const tr=$('stats').insertRow();
+  for(const v of [meta[x.scene][0],x.condition.toUpperCase(),x.seed,suits0?suits0.est.accuracy.toFixed(1)+'%':'…',x.timing.toFixed(3),x.spatial.toFixed(3),x.peak_gap_frames.toFixed(2),...['est','guide','center'].map(k=>tri?tri[k].errors_cm.toFixed(1):'…')])tr.insertCell().textContent=v
+ }
+ }catch{$('progress').textContent='open via HTTP for updated measurements'}
+}
+study();load(world,mode);requestAnimationFrame(tick);
+</script></body></html>
