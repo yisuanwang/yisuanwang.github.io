@@ -200,8 +200,8 @@
         <div class="resource-actions"><a class="text-link" href="https://huggingface.co/yisuanwang/CSVR">Hugging Face ↗</a>
           <a class="text-link" href="https://github.com/yisuanwang/CSVR">GitHub ↗</a></div>
       </div>
-      <p class="availability">CSVR weights are pending upload. The commands below apply once the files appear on Hugging Face.</p>
-      <p>For the drawbridge replay, use the step 2,800 causal adapter. Choose the distilled student as an alternative for inference or the bidirectional teacher for training. All three are rank-32 LoRA adapters for <a href="https://huggingface.co/Lightricks/LTX-2.5">LTX-2.5</a>.</p>
+
+      <p>For the drawbridge replay, use the <a href="https://huggingface.co/yisuanwang/CSVR/blob/main/lora_weights_step_02800.safetensors">step 2,800 causal adapter</a>. The <a href="https://huggingface.co/yisuanwang/CSVR/blob/main/student_upd_00010.safetensors">distilled student</a> is a second option for inference. Use the <a href="https://huggingface.co/yisuanwang/CSVR/blob/main/clay2real-gt676-r32.safetensors">bidirectional teacher</a> for training. All three are rank-32 LoRA adapters for <a href="https://huggingface.co/Lightricks/LTX-2.5">LTX-2.5</a>.</p>
       <p>Run these commands from the <a href="https://github.com/yisuanwang/CSVR">CSVR code repository</a>. Install the <a href="https://huggingface.co/docs/huggingface_hub/guides/cli">Hugging Face CLI</a> with <code>python -m pip install "huggingface_hub&gt;=1.0"</code> if needed. For restricted files, run <code>hf auth login</code> with an account that has access.</p>
       <div class="snippet">
         <div class="snippet-title"><h3>Drawbridge adapter · 312 MiB</h3><div class="resource-actions"><button class="button quiet" type="button" data-copy="example-command">Copy command</button>
@@ -238,7 +238,7 @@ hf download Lightricks/LTX-2.5 \
   --local-dir "$CSVR_BASE"</code></pre>
       </div>
       </details>
-      <p>Use one causal adapter per run. <a href="code.html#render">Run the example →</a></p>
+      <p>Use one causal adapter per run. <a href="code.html#render">Run the example →</a> · <a href="https://huggingface.co/yisuanwang/CSVR/blob/main/SHA256SUMS">SHA-256 checksums</a> · <a href="https://huggingface.co/yisuanwang/CSVR/blob/main/LICENSE">License</a></p>
     </section>
 
     <section id="citation" class="section resources" aria-labelledby="cite-title">
