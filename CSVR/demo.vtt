@@ -1,0 +1,103 @@
+WEBVTT
+
+00:00:00.154 --> 00:00:02.628
+What happens when players change a world together?
+
+00:00:02.783 --> 00:00:07.433
+In CSVR, code runs the world, and a video model renders each view.
+
+00:00:08.180 --> 00:00:10.612
+Each keeper sees the other from a different bank.
+
+00:00:10.792 --> 00:00:15.528
+Both controls unlock the gate, and the water carries the orange floats downstream.
+
+00:00:17.888 --> 00:00:22.794
+On the left, both keepers release the gate. On the right, just one arms the control.
+
+00:00:22.974 --> 00:00:25.641
+The gate stays closed and the floats stay in place.
+
+00:00:27.597 --> 00:00:32.781
+A shallow water solver propagates the release. The guide tracks the moving front and floats.
+
+00:00:32.961 --> 00:00:36.545
+The renderer adds reflected light, rock texture and wet metal.
+
+00:00:37.279 --> 00:00:40.863
+Each player holds one corner. Watch the sheet catch the ball.
+
+00:00:42.321 --> 00:00:45.457
+With the colored guide, each teammate keeps a distinct suit.
+
+00:00:47.388 --> 00:00:50.929
+Across the inlet, two players trigger the same creature reaction.
+
+00:00:51.109 --> 00:00:54.992
+Both views show the second impact flash and the recoil that follows.
+
+00:00:57.097 --> 00:01:03.326
+The fabric stays attached at the top. A gust lifts its free edge and the folds travel across the screen.
+
+00:01:03.506 --> 00:01:05.917
+The camera keeps moving as the fabric settles.
+
+00:01:06.805 --> 00:01:09.450
+A gust releases maple leaves above the walk.
+
+00:01:09.630 --> 00:01:13.577
+Watch the same bench and trunks as the leaves tumble and come to rest.
+
+00:01:16.513 --> 00:01:19.457
+An elastic body falls onto a line of loose blocks.
+
+00:01:19.637 --> 00:01:23.370
+The green gel changes shape while the tipped blocks remain on the bench.
+
+00:01:26.222 --> 00:01:30.638
+The steel ball starts a chain of contacts. The plates on the long table fall.
+
+00:01:30.818 --> 00:01:32.780
+The last plate stands across a gap.
+
+00:01:35.930 --> 00:01:38.980
+The same camera and opening frame start both trials.
+
+00:01:39.160 --> 00:01:42.638
+With spray, the flame goes out. Its counterpart keeps burning.
+
+00:01:44.680 --> 00:01:47.048
+The run with a thin levee releases a surge.
+
+00:01:47.228 --> 00:01:50.662
+Increasing its resistance changes the outcome on the right.
+
+00:01:53.013 --> 00:01:59.306
+The arches and the path stay fixed. As the camera advances, near stone pillars pass faster than the far ones.
+
+00:01:59.486 --> 00:02:01.790
+The rendered view follows those occlusions.
+
+00:02:02.722 --> 00:02:05.196
+The second shot moves through a quiet workshop.
+
+00:02:05.376 --> 00:02:09.344
+The rendered rails and roof trusses track the same perspective as the guide.
+
+00:02:12.430 --> 00:02:15.950
+Both renderers see the same shaded guide and opening photo.
+
+00:02:16.130 --> 00:02:19.223
+Compare the fabric edge and its attachment during the gust.
+
+00:02:22.112 --> 00:02:24.394
+You can replay this bridge scene with our code.
+
+00:02:24.549 --> 00:02:30.522
+In a separate test on one H800, our two-step renderer delivered 24 frames per second.
+
+00:02:30.676 --> 00:02:33.897
+Median frame age was 1.62 seconds.
+
+00:02:35.821 --> 00:02:40.151
+The world keeps the state. Each player sees the result through a different camera.
